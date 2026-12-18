@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>0-Y 序列标准化程序</title>
+<style>
+:root{--ink:#132f40;--slate:#526979;--teal:#006a61;--paper:#f1f5f5;--line:#d5e0e2;--amber:#95500d}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1050px;padding:0 28px;margin:auto}
+header{background:#102e40;color:white;padding:29px 0 39px;border-top:5px solid #30b8a0}
+header>div{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:clamp(27px,4vw,39px);margin:6px 0 3px;line-height:1.4;letter-spacing:1px}
+h2{font-size:18px;line-height:1.4;margin:0}p{margin:7px 0;color:var(--slate)}
+header p{color:#cbdee5;margin:0}.eyebrow{font:600 12px/1.6 system-ui;letter-spacing:2px;color:#8fdfce}
+header svg{width:192px;max-width:25%;height:auto}
+main{margin-top:-15px;padding-bottom:50px}section,details{border:1px solid var(--line);background:white;border-radius:12px;padding:21px 24px;margin-bottom:16px;box-shadow:0 2px 3px #183b4b06}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.apart{justify-content:space-between}
+textarea,input,button{font:inherit;color:inherit;border-radius:7px}
+textarea{font:19px/1.5 Consolas,monospace;display:block;resize:vertical;width:100%;height:76px;min-height:60px;margin:12px 0;padding:10px 13px;background:#f9fbfc;border:1px solid #b4c9ce}
+input{max-width:76px;padding:4px 9px;border:1px solid #b4c9ce}
+textarea:focus,input:focus,button:focus-visible,summary:focus-visible{outline:3px solid #2bbaa588;outline-offset:2px}
+button{border:1px solid var(--line);background:white;cursor:pointer;padding:6px 14px;transition:background .15s;font-size:14px;font-weight:560}
+button:hover{background:#edf6f6}button:disabled{opacity:.45;cursor:default}
+.go{background:var(--teal);color:white;border-color:var(--teal);padding:8px 25px}.go:hover{background:#00544d}
+.tiny{font-size:13px;color:var(--slate)}
+#samples{gap:8px;margin-top:14px}#samples button{font-size:13px;padding:3px 9px;color:#33576a;background:#f4f8f9;border:1px solid #d6e3e7}
+#samples button:hover{background:#e2f1f1}
+.badge{display:inline-block;padding:2px 10px;border-radius:5px;color:var(--teal);background:#e2f4ef;font-weight:650;font-size:13px}
+.warn{background:#fff0de;color:var(--amber)}
+#output{background:#f6fbfa;border-left:4px solid var(--teal);padding:12px 15px;margin:14px 0 8px;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 clamp(19px,3.3vw,26px)/1.55 Consolas,monospace;color:#075e59}
+#output.uncertain{font-size:17px;background:#fff9ef;border-color:#bd782d;color:#884711}
+#note,#barrier,#explanation{overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650;font-size:16px}details[open] summary{margin-bottom:13px}
+ol{padding-left:24px}li{margin:9px 0}li::marker{color:var(--teal);font-weight:bold}
+code,.mono{font:15px/1.65 Consolas,monospace;overflow-wrap:anywhere}
+#steps li{border-bottom:1px solid #e5edef;padding-bottom:8px}#steps li:last-child{border:0;padding-bottom:0}
+#steps li p{font-size:14px;margin:1px 0}
+#mount{max-height:330px;overflow:auto;margin-top:10px}table{border-collapse:collapse;font:14px/1.5 Consolas,monospace;min-width:100%}th,td{padding:7px 12px;border:1px solid var(--line);text-align:center;white-space:nowrap}th{background:#f1f6f8}td.root{background:#d9f2ec}td.end{background:#fff0d9}sub{font-size:11px;color:#5e7480}a{color:var(--teal)}#fs{padding:9px;background:#f5f8fa;margin-top:12px}
+[hidden]{display:none!important}footer{font-size:13px;color:var(--slate);padding:3px 4px}#err{color:#9a441d}
+@media(max-width:680px){main,header>div{padding-left:13px;padding-right:13px}header svg{display:none}section,details{padding:16px 14px}.row{gap:8px}.go{padding:7px 18px}header{padding-top:21px}#samples{gap:6px}.tiny{font-size:12px}textarea{font-size:17px}button{padding:5px 11px}}
+@media print{.nocopy,button,header svg{display:none}body,header,header p{background:white;color:black}main{margin-top:0}section,details{box-shadow:none}}
+</style>
+<header><div><div><div class="eyebrow">序数记号　 /　 0-Y</div><h1>0-Y 序列标准化</h1><p>按基本列与前驱生成的闭包序型，寻找等价标准式。</p></div>
+<svg viewBox="0 0 190 100" fill="none" aria-hidden="true"><g stroke="#68d7c7" stroke-width="1.6"><path d="M12 85 53 51 94 85 135 51 176 85 M53 51V85M135 51V85M94 85V51L53 19V51M53 51 94 51 135 19V51M53 19H135" opacity=".6"/></g><g fill="#9be2d5"><circle cx="12" cy="85" r="4"/><circle cx="53" cy="51" r="4"/><circle cx="53" cy="85" r="4"/><circle cx="94" cy="85" r="4"/><circle cx="94" cy="51" r="4"/><circle cx="135" cy="51" r="4"/><circle cx="135" cy="85" r="4"/><circle cx="176" cy="85" r="4"/><circle cx="53" cy="19" r="4"/><circle cx="135" cy="19" r="4"/></g></svg></div></header>
+<main>
+<section><div class="row apart"><h2><label for="input">输入序列</label></h2><span class="tiny">首项为 1 的正整数序列　·　空序列写作 ()</span></div>
+<textarea id="input" spellcheck="false" autocomplete="off" aria-describedby="help">1, 2, 4, 3</textarea>
+<div class="row apart nocopy"><div class="row"><button class="go" id="run">标准化</button><button id="clear">清空</button></div><span class="tiny" id="help">逗号或空格分隔　·　Ctrl + Enter 计算</span></div>
+<div class="row nocopy" id="samples"><span class="tiny">试算</span></div>
+<p class="tiny">有限算法覆盖长度不超过 3、各项均不超过 5 以及其他满足判据的输入。其余情形给出界或提示资源限制。</p>
+<div id="err" role="alert"></div></section>
+<div id="results">
+<section aria-live="polite"><div class="row apart"><div class="row"><h2 id="title">标准式</h2><span class="badge" id="badge"></span></div><div class="row"><button id="copy">复制标准式</button><button id="save">保存计算记录</button></div></div>
+<div id="output"></div><p id="note"></p><div id="barrier" class="tiny"></div></section>
+<details open><summary>推导记录</summary><ol id="steps"></ol><p id="explanation" class="tiny"></p></details>
+<details id="inspect"><summary>输入式的阶差表与基本列</summary>
+<div id="mnote"></div><div id="mount"></div><div class="row nocopy" style="margin-top:15px"><label for="q">坏部总份数 q</label><input type="number" id="q" value="3" min="1" max="200"><button id="expand">取基本列项</button><button id="load">用此项继续</button></div><div id="fs" class="mono"></div></details>
+</div>
+<details><summary>算法范围与使用说明</summary>
+<p>标准式由 (1, 2)、(1, 3)、… 经有限次取基本列和取前驱生成。闭包包含原式和空序列。程序显示的界按标准式的字典序比较，真前缀较小。</p>
+<p>程序先检查标准性，再依次尝试三项公式、序数和与幂、末列高度、分块、不动点以及双向祖先嵌入。候选式只有经过证明规则和标准性复核才作为答案。未判定不表示不存在标准式。程序没有把超限递归当作普通有限算法执行。</p>
+<p>基本列使用原词条两例的截断方式。q = 1 表示末项减 1。对于后继式，直接去掉末项。表中下标表示父列，列从 1 开始。绿色表示坏根列，浅黄表示末列。</p>
+<p>单次输入最多 320 项或 16 000 个字符。使用 BigInt 整数。中间序列最多 4 500 项，逐列构图最多 12 000 行，并限制单次工作量。展开表仅显示靠下的 40 行和靠右的 80 列。达到限制将提示，程序不会返回截断的标准式。</p>
+<p>本文件离线运算，不上传输入。数学依据见配套论文。可查阅 <a target="_blank" rel="noopener" href="https://wiki.googology.top/index.php/0-Y">0-Y 词条</a> 与 <a target="_blank" rel="noopener" href="https://github.com/Phyrion1343/0Y-Well-Ordering-Lean">良序性证明</a>。</p></details>
+<footer>0-Y　 /　标准化与展开　 ·　 单文件离线版</footer>
+</main>
+<script>
+"use strict";
+const last=a=>a[a.length-1], fmt=a=>"("+a.join(", ")+")";
+function cmp(a,b){for(let i=0;i<Math.min(a.length,b.length);i++){if(a[i]!==b[i])return a[i]<b[i]?-1:1}return Math.sign(a.length-b.length)}
+const shift=(a,k)=>a.map(x=>x+k);
+const stop=msg=>{throw new RangeError(msg)};
+let work=0;
+function spend(k=1){if((work+=k)>4000000)stop("本次运算超过浏览器工作量上限。请缩短输入。")}
+function checkLength(n){if(n>4500)stop("中间序列过长，本次未返回标准式。")}
+function pushColumn(g,a){
+ let p=[],x=[],v=a,b=g.length-1;
+ while(v>1n){
+  const r=p.length;spend();if(r>=12000)stop("阶差行数超过 12 000，已中止。");
+  while((g[b].x[r]??1n)>=v){b=r?g[b].p[r-1]:b-1;spend()}
+  p.push(b);x.push(v);v-=g[b].x[r]??1n;
+ }
+ g.push({p,x});return g
+}
+function graph(a){let g=[];for(const x of a)pushColumn(g,x);return g}
+function decodeColumn(g,p){
+ let v=1n,x=[];spend(1+p.length);
+ for(let r=p.length-1;r>=0;r--){v+=g[p[r]].x[r]??1n;x[r]=v}
+ g.push({p,x});return v
+}
+// The new block starts at b+tL. Its first column inherits the old end below d.
+function ray(g){
+ const c=g.length-1,p=g[c].p,d=p.length-1,b=p[d],L=c-b,out=g.slice(0,c);
+ if(d<0)throw Error("后继式没有极限基本列");
+ function next(){
+  const k=out.length,j=b+(k-c)%L,z=k-j;
+  let parents=j===b?p.slice(0,d).map(i=>i+z-L).concat(g[b].p.slice(d)):g[j].p.map(i=>i>=b?i+z:i);
+  return decodeColumn(out,parents)
+ }
+ return {c,d,b,L,out,next}
+}
+function expand(a,q){
+ if(!a.length)return [];
+ if(last(a)===1n)return a.slice(0,-1);
+ const r=ray(graph(a)),n=1+(q-1)*r.L;checkLength(n+r.c);
+ let z=a.slice(0,-1);for(let i=0;i<n;i++)z.push(r.next());return z
+}
+function standard(a){
+ const m=a.length;if(m<3)return {ok:true};
+ if(m===3){let lim=a[1]*(a[1]+1n)/2n;
+  return a[2]<=lim?{ok:true}:{ok:false,i:2,lim,u:[1n,a[1]+1n]}}
+ let g=graph([1n]),R,j;
+ for(let i=1;i<m;i++){
+  let lim=i===1?null:R.next();
+  if(lim!==null&&a[i]>lim)return {ok:false,i,lim,u:a.slice(0,j).concat(a[j]+1n)};
+  if(i===m-1)break;
+  if(lim===null||a[i]<lim){j=i;R=ray(pushColumn(g.slice(),a[i]+1n));R.next()}
+  pushColumn(g,a[i])
+ }
+ return {ok:true}
+}
+function blocks(s){
+ let b=[];for(const x of s){if(x===1n)b.push([]);last(b).push(x)}return b
+}
+function add(a,b){
+ if(!a.length||!b.length)return a.concat(b);
+ let x=blocks(a),y=blocks(b);
+ while(x.length&&cmp(last(x),y[0])<0)x.pop();
+ return x.flat().concat(b)
+}
+function omegaPower(t){
+ if(!t.length)return [1n];
+ let j=1;while(j<t.length&&t[j]>=3n)j++;
+ const e=t.slice(0,j);
+ const r=j>1&&(j===t.length||t[j]===1n)?t.slice(j):t;
+ return e.concat(shift(r,1n))
+}
+function height(g){return g.reduce((m,x)=>Math.max(m,x.p.length),0)}
+// Ancestor tests on fixed finite graphs, including initial pieces of rays.
+function ancestor(g,i,j,r){
+ while(j>i){spend();j=g[j].p[r]??-1}return j===i
+}
+function covers(g,h,delta,n,k=0){
+ const map=j=>j>=k?j+delta:j;
+ for(let j=0;j<n;j++)for(let r=0;r<g[j].p.length;r++)
+  if(!ancestor(h,map(g[j].p[r]),map(j),r))return false;
+ return true
+}
+function gcd(a,b){while(b){let t=a%b;a=b;b=t}return a}
+function rayShift(g,h){
+ const A=ray(g),B=ray(h),D=A.L/gcd(A.L,B.L)*B.L;
+ const n=2*(A.c+B.c+D)+2;
+ if(n>550)return -1;
+ while(A.out.length<n)A.next();
+ for(let t=0;t<=Math.min(14,h.length+1);t++){
+  while(B.out.length<n+t)B.next();
+  for(let k=0;k<=(t?Math.min(8,A.c):0);k++)if(covers(A.out,B.out,t,n,k))return {k,t}
+ }
+ return -1
+}
+function gapText({k,t}){return t===0?"恒等映射":(k?"前 "+k+" 列不变、其余右移 ":"整体右移 ")+t+" 列"}
+function compareCert(g,h){
+ if(g.length<=h.length)for(let t=0;t<=h.length-g.length;t++)
+  for(let k=0;k<=(t?Math.min(8,g.length-1):0);k++)if(covers(g,h,t,g.length,k))return "有限图"+gapText({k,t});
+ let proof=rayShift(g,h);return proof===-1?"":"展开射线"+gapText(proof)
+}
+function candidates(a,g,err){
+ const bag=new Map();
+ function put(t){if(t.length<2||last(t)===1n||cmp(t,a)===0)return;bag.set(t.join(','),t)}
+ put(err.u);put(err.u.concat(a.slice(err.i+1)));
+ for(let i=1;i<a.length-1;i++){
+  let z=pushColumn(g.slice(0,i),a[i]+1n),b=last(last(z).p),q=g.slice(0,b+1),t=a.slice(0,b+1);
+  for(let k=i+1;k<a.length;k++){
+   const p=g[k].p.map(x=>x<b?x:Math.max(b,x-i+b));
+   t.push(decodeColumn(q,p))
+  }
+  put(t)
+ }
+ return [...bag.values()]
+}
+function certificate(a,g,err){
+ if(a.length>45||height(g)>140)return null;
+ for(const t of candidates(a,g,err)){
+  if(!standard(t).ok)continue;
+  const h=graph(t),L=compareCert(g,h);if(!L)continue;
+  const R=compareCert(h,g);if(R)return {t,why:"双向嵌入成立。原式到结果用"+L+"，反向用"+R+"。"}
+ }
+ return null
+}
+function solve(a){
+ work=0;
+ const steps=[],memo=new Map();
+ function done(s,t,why){
+  if(t){checkLength(t.length);if(!standard(t).ok)throw Error("结果未通过标准性复核，已停止。");
+   if(steps.length<120)steps.push({s,t,why})}
+  memo.set(s.join(','),t);return t
+ }
+ function norm(s){
+  const key=s.join(',');if(memo.has(key))return memo.get(key);
+  const err=standard(s);
+  if(err.ok)return done(s,s,"通过标准式判定，原式保留。");
+  if(s.length===3){const b=s[1],u=b*(b+1n)/2n;
+   return done(s,[1n,b+s[2]-u],"第三项超过 "+u+"，用三项公式合并为种子。")}
+  const B=blocks(s);
+  if(B.length>1){
+   let z=[];
+   for(const b of B){const t=norm(b);if(!t)return null;z=add(z,t)}
+   return done(s,z,"按 1 划分各块，再按序数加法删去被吸收的较小尾块。")
+  }
+  const two=s.indexOf(2n);
+  if(two>0){
+   const e=norm(s.slice(0,two)),t=norm(shift(s.slice(two),-1n));
+   if(!e||!t)return null;
+   const u=e.length===1?[]:e;
+   return done(s,omegaPower(add(u,t)),"从首个 2 切开。右段逐项减 1，按乘法公式合并指数，再编码 ω 的幂。")
+  }
+  const g=graph(s),h=last(g).p.length;
+  if(h>height(g.slice(0,-1)))return done(s,[1n,BigInt(h+1)],"末列高度 "+h+" 严格超过所有前列，由上下界夹定为种子。");
+  const z=highRules(s,norm);
+  if(z){
+   if(standard(z).ok)return done(s,z,"对 4、5 组成的前段作删块，再按不动点层级和指数合并从 3 开始的各段。");
+   if(z.length<s.length){const y=norm(z);if(y)return done(s,y,"先按不动点层级删块，再标准化缩短的式子。")}
+  }
+  if(last(s)===5n&&s[s.length-2]===3n) {
+   const p=norm(s.slice(0,-2));
+   if(p)for(let i=1;i<=p.length;i++){
+    const q=p.slice(0,i),t=q.concat(3n,5n);
+    if(cmp(p,t)<0&&standard(t).ok)return done(s,t,"较短前缀的下一个 ζ 数已严格超过原前缀，两者的下一个 ζ 数相同。")
+   }
+  }
+  const cert=certificate(s,g,err);
+  if(cert)return done(s,cert.t,cert.why);
+  return done(s,null,"")
+ }
+ const std=standard(a),z=norm(a);
+ let bound=null;
+ if(!z){let g=graph(a),h=height(g),lo=a.slice(0,std.i);
+  lo=lo.concat(a[std.i]>0n?std.lim:1n);
+  if(cmp([1n,BigInt(h+1)],lo)>0)lo=[1n,BigInt(h+1)];
+  bound={lo,hi:[1n,BigInt(h+2)],h}
+ }
+ return {z,steps,std,bound}
+}
+// A high word (1 followed only by entries >=3) can be evaluated by
+// iteration of the successor in the finite Veblen ranges.
+function highRules(s,norm){
+ let i=s.indexOf(3n);if(i<0)i=s.length;
+ const head=s.slice(0,i);let base=null;
+ if(head.slice(1).every(x=>x<=5n)){
+  let j=1;while(j<head.length&&head[j]===5n)j++;
+  base=head.slice(0,j);const r=[];
+  while(j<head.length){
+   const k=j++;while(j<head.length&&head[j]===5n)j++;
+   const m=j-k-1;while(r.length&&last(r)<m)r.pop();r.push(m)
+  }
+  for(const m of r)base.push(4n,...Array(m).fill(5n));
+ }else if(i<s.length)base=norm(head);
+ if(!base)return null;
+ const st=[];
+ while(i<s.length){
+  let j=++i;while(j<s.length&&s[j]===5n)j++;
+  const m=j-i;
+  if(j<s.length&&s[j]!==3n&&s[j]!==4n)return null;
+  i=j;while(i<s.length&&s[i]!==3n)i++;
+  const t=norm(shift(s.slice(j,i),-3n));if(!t)return null;
+  while(st.length){
+   const x=last(st);
+   if((x.m===m&&cmp(x.t,t)<0)||(x.m<m&&cmp(x.t,[1n,3n])<0))st.pop();else break
+  }
+  st.push({m,t})
+ }
+ const z=base.slice();
+ for(const {m,t} of st)z.push(3n,...Array(m).fill(5n),...shift(t,3n));
+ return z
+}
+
+const $=id=>document.getElementById(id);
+function parse(text){
+ let s=text.trim().replace(/（/g,'(').replace(/）/g,')').replace(/，|、/g,',');
+ if(!s)throw Error('请先输入序列。空序列请写 ()。');
+ if(s.length>16000)stop("输入超过 16 000 字符。");
+ if((s.startsWith('(')&&s.endsWith(')'))||(s.startsWith('[')&&s.endsWith(']'))){s=s.slice(1,-1).trim();if(!s)return []}
+ if(!/^\d+(?:(?:\s*,\s*|\s+)\d+)*$/.test(s))throw Error("请输入正整数，各项用逗号或空格分开。请检查括号和分隔符。");
+ let a=s.split(/[,\s]+/).map(BigInt);if(a.length>320)stop("单次最多输入 320 项。");
+ if(a[0]!==1n)throw Error('非空序列的第一项应为 1。');
+ if(a.includes(0n))throw Error('第 '+(a.indexOf(0n)+1)+' 项为 0，各项必须为正整数。');
+ return a
+}
+let input=[],result=null,branch=null;
+function set(id,t){$(id).textContent=t}
+function dirty(){$('results').hidden=true;set('err','');result=null;branch=null}
+function run(){
+ dirty();
+ try{
+  input=parse($('input').value);const r=solve(input);result=r.z;
+  $('results').hidden=false;$('output').className=r.z?'':'uncertain';$('badge').className=r.z?'badge':'badge warn';
+  set('title',r.z?'标准式':'标准式的序型范围');set('badge',r.std.ok?'输入已标准':r.z?'已标准化':'尚未判定');
+  set('output',r.z?fmt(r.z):fmt(r.bound.lo)+'  ≤  N(S)  <  '+fmt(r.bound.hi));
+  set('note',r.z?'输入 '+input.length+' 项，输出 '+r.z.length+' 项。'+(r.std.ok?'原式就是其标准代表。':'两式闭包的序型相同，输出已通过标准性复核。'):'当前有限规则不足以确定唯一结果。下界取可达标准前缀和高度下界的较大者，上界来自最大列高 '+r.bound.h+'。');
+  $('copy').hidden=!r.z;set('copy','复制标准式');
+  const e=r.std;set('barrier',e.ok?'':('第 '+(e.i+1)+' 项首次越界。输入为 '+input[e.i]+'，由 '+fmt(e.u)+' 的展开得到的上限为 '+e.lim+'。'));
+  $('steps').replaceChildren();
+  for(const entry of r.steps){
+   const li=document.createElement('li'),v=document.createElement('code'),p=document.createElement('p');
+   v.textContent=fmt(entry.s)+'  →  '+fmt(entry.t);p.textContent=entry.why;li.append(v,p);$('steps').append(li)
+  }
+  if(!r.z){let li=document.createElement('li');li.textContent="尚未得到全式的等值证书。如有局部步骤，仅表示对应子式已经验证。";$('steps').append(li)}
+  set('explanation',(r.steps.length>=120?'只列出前 120 条记录。':'')+'重复子式只计算一次。')
+  if($('inspect').open)inspect()
+ }catch(e){dirty();set('err',e.message)}
+}
+function renderFS(){
+ branch=null;$('load').disabled=true;
+ try{
+  work=0;const q=Number($('q').value);if(last(input)>1n&&(!Number.isInteger(q)||q<1||q>200))throw Error('q 取 1 到 200 之间的整数。');
+  if(!input.length){set('fs','空序列没有前驱或基本列。');return}
+  branch=expand(input,q);set('fs',(last(input)===1n?'前驱　':'W'+q+'　')+fmt(branch));$('load').disabled=branch.length>320||fmt(branch).length>16000;
+ }catch(e){set('fs',e.message)}
+}
+function inspect(){
+ $('mount').replaceChildren();const a=input;work=0;const lim=last(a)>1n;
+ $('q').disabled=!lim;set('expand',lim?'取基本列项':'取前驱');$('expand').disabled=!a.length;
+ try{
+  if(!a.length){set('mnote','零式。');return}
+  let g=graph(a),h=height(g),d=last(g).p.length-1,b=last(g).p[d];
+  set('mnote','最大列高 '+h+'。'+(lim?'第 '+d+' 行停止，坏根为第 '+(b+1)+' 列，周期长度为 '+(a.length-b-1)+'。':'末项为 1，是后继式。')+' 下标为父列号。'+(h>=40||a.length>80?'仅显示局部。':''));
+  let tbl=document.createElement('table');
+  function cell(row,tag,value){const x=document.createElement(tag);x.textContent=value;row.append(x);return x}
+  let tr=tbl.insertRow();cell(tr,'th','行 / 列');
+  for(let i=Math.max(0,a.length-80);i<a.length;i++)cell(tr,'th',i+1);
+  for(let r=Math.min(h,39);r>=0;r--){tr=tbl.insertRow();cell(tr,'th',r);
+   for(let i=Math.max(0,a.length-80);i<a.length;i++){
+    const td=cell(tr,'td',g[i].x[r]??1n);if(i===b)td.className='root';if(i===a.length-1)td.className='end';
+    if(g[i].p[r]!=null)cell(td,'sub',g[i].p[r]+1)
+   }
+  }
+  $('mount').append(tbl)
+ }catch(e){set('mnote',e.message)}finally{renderFS()}
+}
+for(const [title,s] of [['后缀变化','1,2,4,3'],['三项公式','1,4,17'],['不动点','1,3,5,3,5,5'],['双向嵌入','1,3,5,3,6'],['词条例 2','1,4,6,3,7,9,7'],['未判定示例','1,4,5,3,7,9']]){
+ const btn=document.createElement('button');btn.textContent=title;btn.title=s;btn.onclick=()=>{$('input').value=s;run()};$('samples').append(btn)
+}
+$('input').oninput=dirty;$('run').onclick=run;$('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')run()};
+$('clear').onclick=()=>{dirty();$('input').value='';$('input').focus()};
+$('inspect').ontoggle=()=>{if($('inspect').open&&!$('results').hidden)inspect()};
+$('expand').onclick=renderFS;$('q').onchange=renderFS;
+$('load').onclick=()=>{if(branch){$('input').value=fmt(branch);run()}};
+$('copy').onclick=async()=>{if(!result)return;try{await navigator.clipboard.writeText(fmt(result));set('copy','已复制')}catch{
+ const t=document.createElement('textarea');document.body.append(t);t.value=fmt(result);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();set('copy',ok?'已复制':'请手动复制') }};
+$('save').onclick=()=>{const t=['0-Y 序列标准化','输入 '+fmt(input),$('badge').textContent,$('output').textContent,$('note').textContent,$('barrier').textContent,...Array.from($('steps').children,n=>n.textContent),$('explanation').textContent].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',t],{type:'text/plain;charset=utf-8'}));a.download='0-Y计算记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+run()
+</script>
+</html>

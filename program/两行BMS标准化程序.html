@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>两行 BMS 标准化程序</title>
+<style>
+:root{--ink:#122c37;--muted:#4f646b;--teal:#086760;--pale:#e2f1ec;--bg:#f4f5f0;--rule:#ccd7d3;--mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}main{max-width:1060px;margin:auto;padding:32px 28px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--rule)}header div{display:flex;align-items:center;gap:14px}
+.logo{display:grid;grid-template-columns:repeat(3,1fr);font:600 13px/1.3 var(--mono);padding:4px 7px;letter-spacing:2px;border:solid var(--teal);border-width:0 2px;color:var(--teal)}
+h1,h2,p{margin:0}h1{font:650 clamp(22px,3.2vw,32px)/1.35 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.02em}h2{font-size:18px;letter-spacing:.025em}p{color:var(--muted);font-size:14px}
+button,select,textarea,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:8px 14px;line-height:1.45;min-height:37px}button:hover,select:hover{border-color:var(--teal);background:var(--pale)}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #6bbfb3;outline-offset:3px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;min-width:132px;padding:10px 18px}
+button.primary:hover{background:#07544e}.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card{background:white;border:1px solid var(--rule);border-radius:14px;padding:23px 26px;margin:18px 0;box-shadow:0 3px 10px #10291e04}
+.tabs{display:flex;border:1px solid var(--rule);border-radius:9px;padding:3px;background:var(--bg)}
+.tabs button{min-height:30px;font-size:13px;padding:5px 14px;background:transparent;border:0;color:var(--muted);border-radius:6px}
+.tabs button[aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 4px #163c3220;font-weight:650}
+textarea,.math{display:block;resize:vertical;width:100%;padding:15px 17px;border:1px solid var(--rule);border-radius:9px;min-height:92px;margin:13px 0 8px;font:17px/1.8 var(--mono);font-variant-numeric:tabular-nums;background:#fcfdfb;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-all}
+#src{min-height:100px}.math{background:#eef6f3;color:#123e39;max-height:290px;overflow:auto;resize:none;user-select:all}.hint{font-size:13px;color:var(--muted)}.toolbar{margin-top:16px}
+#status{font-size:14px;color:var(--teal)}#status.error{color:#aa3d25;font-weight:600}
+[hidden]{display:none!important}.mark{font-size:13px;font-weight:550;border-radius:6px;background:var(--pale);color:var(--teal);padding:3px 9px}
+#detail{background:#fafbf8;border:1px solid var(--rule);padding:14px 17px;border-radius:9px;margin-top:13px}
+#prefix{font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;margin:8px 0;max-height:185px;overflow:auto}
+#slider{width:100%;accent-color:var(--teal);margin:12px 0;cursor:pointer}#position{font:600 14px var(--mono);text-align:center;min-width:62px}
+#why{font-size:14px;color:var(--muted);white-space:pre-line}
+.help{margin:18px 0;border-top:1px solid var(--rule);padding:16px 3px}summary{cursor:pointer;font-weight:600;display:list-item}.help p{margin:10px 0;max-width:86ch}code,kbd{font:14px var(--mono);color:var(--teal)}kbd{padding:1px 5px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+#stats{font-size:14px;color:var(--muted);margin-top:9px}#copyNote{color:var(--teal);font-size:13px}
+@media(max-width:640px){main{padding:19px 13px 30px}.card{padding:17px 15px;margin:13px 0}header{align-items:flex-start;flex-direction:column;gap:8px;padding-bottom:14px}.logo{font-size:11px}header div{gap:10px}button,select{padding:8px 10px;font-size:14px}.tabs button{padding:5px 10px}.math,textarea{font-size:15px;padding:13px 11px}.toolbar{gap:14px}#sample{max-width:100%}}
+</style></head>
+<body><main>
+<header><div><span class="logo" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>0</span><span>1</span><span>1</span></span><h1>两行 BMS 标准化</h1></div><p>BM4 规则 · 在本机离线计算</p></header>
+<section class="card" aria-labelledby="inTitle">
+ <div class="spread"><h2 id="inTitle"><label for="src">输入矩阵</label></h2>
+ <div class="tabs" role="group" aria-label="输入格式"><button id="pairs" aria-pressed="true">按列</button><button id="rows" aria-pressed="false">按行</button></div></div>
+ <textarea id="src" rows="2" spellcheck="false" aria-describedby="inputHint" autocomplete="off">(0,0)(1,0)(2,1)(2,0)</textarea>
+ <p id="inputHint" class="hint">每列写成 (深度,标号)，(深度) 表示标号为 0。空矩阵写 ∅。</p>
+ <div class="spread toolbar"><div class="inline">
+ <button class="primary" id="run">标准化</button><button id="cancel" hidden>停止</button><button id="clear">清空</button></div>
+ <select id="sample" aria-label="载入示例"><option value="">载入示例…</option><option value="0">标准式比原式长</option><option value="1">同标号祖先</option><option value="2">嵌套复制</option><option value="3">根块吸收</option><option value="4">对角标准式</option><option value="5">单行退化情形</option><option value="6">非法祖先链</option><option value="7">空矩阵</option></select></div>
+ <div role="status" id="status" aria-live="polite"></div>
+</section>
+<section class="card" id="results" hidden aria-labelledby="outTitle">
+ <div class="spread"><div class="inline"><h2 id="outTitle">标准式</h2><span class="mark" id="flag"></span></div>
+ <div class="tabs" role="group" aria-label="输出格式"><button id="outPairs" aria-pressed="true">按列</button><button id="outRows" aria-pressed="false">按行</button></div></div>
+ <p id="stats"></p><div class="math" role="region" tabindex="0" id="out" aria-label="标准化结果"></div>
+ <p class="hint" id="large" hidden></p>
+ <div class="inline toolbar"><button id="copy">复制标准式</button><button id="save">下载 TXT</button><button id="dag">下载压缩 JSON</button><span id="copyNote" role="status"></span></div>
+</section>
+<section class="card" id="trace" hidden aria-labelledby="traceTitle">
+ <div class="spread"><h2 id="traceTitle">逐列扫描</h2><div class="inline"><button id="back" aria-label="上一步">上一步</button><output id="position"></output><button id="next" aria-label="下一步">下一步</button></div></div>
+ <input id="slider" type="range" min="0" max="4" step="1" aria-label="已读列数">
+ <p id="read"></p><div id="detail"><div class="hint">当前前缀的标准式</div><div id="prefix"></div><div id="why"></div></div>
+</section>
+<details class="help"><summary>输入条件、算法和导出格式</summary>
+<p>第一列须为 (0,0)。第一行表示先序深度，每步最多增加 1。深度为零的列须为 (0,0)，其他列的标号至多比第一行父项的标号大 1。按行输入时，上行为深度，下行为标号，两行列数须相同。</p>
+<p>程序从左到右扫描。读入新列后，自下而上更新祖先的子森林，删去末端严格小于新子树的各项，再追加新子树。若有同标号后代，且中间各标号都更高，则还要与该后代的新子森林取较大者。比较树时先比较标号，再按字典序比较子森林。完整规则见配套论文。</p>
+<p>标准化保持取基本列与前驱所得闭包的序型。逐列扫描展示原式各前缀的标准式。继续计算时程序保留原祖先路径，不能把上一步的输出直接拼上下一列。</p>
+<p>按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 或 <kbd>⌘</kbd> + <kbd>Enter</kbd> 运行。输入整数须在 JavaScript 安全整数范围内。程序对超过 12,000 列的结果只展示前 200 列，TXT 最多导出 100 万列。压缩 JSON 保存完整结果，使用从 0 编号的共享子树。<code>roots</code> 是根编号序列，<code>nodes[id]=[标号,子节点编号序列]</code>。从深度 0 开始先序遍历，遇到重复编号也要重复展开。</p>
+<p>请下载 HTML 后用现代桌面浏览器直接打开，允许 JavaScript。输入仅在本页处理。大矩阵所需时间和内存受设备限制。</p></details>
+<noscript>需要启用 JavaScript 才能运行此程序。</noscript></main>
+<script id="core">
+"use strict";
+function readMatrix(text,mode="pairs"){
+ let t=text.normalize('NFKC').replace(/，/g,',').trim();
+ if(/^(?:∅|\\varnothing|\[\s*\]|空矩阵|空)$/.test(t))return [];
+ if(!t)throw Error("请输入矩阵。空矩阵请写 ∅。");
+ const num=(s,idx)=>{if(!/^\d+$/.test(s)||!Number.isSafeInteger(+s))throw Error("第 "+idx+" 列需要非负安全整数。");return +s};
+ let cols=[];
+ if(mode==="rows"){
+  const lines=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length!==2)throw Error('请输入两行数字，每列用空格或逗号分隔。');
+  const [a,b]=lines.map(l=>l.split(/\s*,\s*|\s+/).map((s,i)=>num(s,i+1)));
+  if(a.length!==b.length)throw Error("两行列数不一致，分别为 "+a.length+" 和 "+b.length+"。");
+  cols=a.map((v,i)=>[v,b[i]]);
+ }else{
+  const token=/\(\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)/gy;
+  let k=0;
+  while(k<t.length){
+   token.lastIndex=k;const match=token.exec(t);
+   if(!match)throw Error("第 "+(cols.length+1)+" 列读取失败，请使用 (深度,标号) 或 (深度)。");
+   cols.push([num(match[1],cols.length+1),num(match[2]||"0",cols.length+1)]);
+   k=token.lastIndex;
+   while(k<t.length&&/\s/.test(t[k]))k++;
+   if(k<t.length&&t[k]===','){k++;while(k<t.length&&/\s/.test(t[k]))k++;if(k===t.length)throw Error('末尾多出分隔符。')}
+  }
+ }
+ validate(cols);return cols;
+}
+function validate(cols){
+ const path=[];
+ for(let c=0;c<cols.length;c++){
+  const [d,k]=cols[c],prefix="第 "+(c+1)+" 列 ("+d+","+k+") ";
+  if(c===0&&(d!==0||k!==0))throw Error("首列必须为 (0,0)。");
+  if(d>path.length)throw Error(prefix+"的深度跳级，最多为 "+path.length+"。");
+  if(!d&&k!==0)throw Error(prefix+"是根，第二行须为 0。");
+  if(d&&k>path[d-1][1]+1)throw Error(prefix+"的第二行过大。第一行父项在第 "+path[d-1][0]+" 列，故标号最多为 "+(path[d-1][1]+1)+"。");
+  path.length=d;path.push([c+1,k]);
+ }
+}
+function normalize(cols,progress){
+ validate(cols);
+ const nodes=[],dict=new Map(),path=[],history=[{roots:[],events:[],size:0n}];
+ let roots=[];
+ function intern(k,a){
+  const key=k+'|'+a.join(',');
+  if(dict.has(key))return dict.get(key);
+  const id=nodes.length;dict.set(key,id);
+  nodes.push({k,a,size:a.reduce((s,x)=>s+nodes[x].size,1n)});
+  return id;
+ }
+ // All complete subtrees are interned. Skip equal subtrees in one operation.
+ function cmp(a,b){
+  while(a!==b){
+   let r=0;
+   while(r<a.length&&r<b.length&&a[r]===b[r])r++;
+   if(r===a.length||r===b.length)return Math.sign(a.length-b.length);
+   const x=nodes[a[r]],y=nodes[b[r]];
+   if(x.k!==y.k)return Math.sign(x.k-y.k);
+   a=x.a;b=y.a;
+  }
+  return 0;
+ }
+ function plus(a,q){
+  let lo=0,hi=a.length;
+  while(lo<hi){
+   const m=Math.floor((lo+hi)/2);
+   if(cmp([a[m]],[q])<0)hi=m;else lo=m+1;
+  }
+  const b=a.slice(0,lo);b.push(q);return b;
+ }
+ for(let c=0;c<cols.length;c++){
+  const [d,k]=cols[c],events=[];
+  path.length=d;
+  let q=intern(k,[]);path.push(q);
+  // visible.get(i) records the nearest i on this path, with no lower label in between.
+  const visible=new Map([[k,{a:[],d}]]);
+  const labels=[k];
+  for(let r=d-1;r>=0;r--){
+   const old=nodes[path[r]],i=old.k;
+   let a=plus(old.a,q);
+   const v=visible.get(i);
+   if(v&&cmp(a,v.a)<0){
+    a=v.a;events.push([r,v.d,i]);
+   }
+   q=intern(i,a);path[r]=q;
+   while(labels.length&&labels[labels.length-1]>i)visible.delete(labels.pop());
+   if(!visible.has(i))labels.push(i);
+   visible.set(i,{a,d:r});
+  }
+  roots=plus(roots,q);
+  history.push({roots,events,size:roots.reduce((s,x)=>s+nodes[x].size,0n)});
+  if(progress&&(c+1)%100===0)progress(c+1);
+ }
+ return {nodes,history,cols};
+}
+function expandResult(job,idx,limit=Infinity){
+ const {nodes,history}=job,res=[],stack=history[idx].roots.slice().reverse().map(id=>[id,0]);
+ while(stack.length&&res.length<limit){
+  const [id,d]=stack.pop(),t=nodes[id];res.push([d,t.k]);
+  for(let c=t.a.length-1;c>=0;c--)stack.push([t.a[c],d+1]);
+ }
+ return res;
+}
+function compact(job,idx){
+ const {nodes,history}=job,keep=new Set(),queue=history[idx].roots.slice();
+ while(queue.length){const id=queue.pop();if(keep.has(id))continue;keep.add(id);for(const child of nodes[id].a)queue.push(child)}
+ const ids=[...keep].sort((a,b)=>a-b),remap=new Map(ids.map((x,i)=>[x,i]));
+ return {format:"PSS-forest-v1",columns:history[idx].size.toString(),roots:history[idx].roots.map(x=>remap.get(x)),nodes:ids.map(x=>[nodes[x].k,nodes[x].a.map(y=>remap.get(y))])};
+}
+function serialize(cols,mode){
+ if(!cols.length)return "∅";
+ if(mode==='rows')return cols.map(c=>c[0]).join(" ")+"\n"+cols.map(c=>c[1]).join(" ");
+ return cols.map(([d,k])=>"("+d+","+k+")").join("");
+}
+function summary(job,idx){
+ const h=job.history[idx],full=h.size<=12000n;
+ const cols=expandResult(job,idx,full?12000:200);
+ const same=h.size===BigInt(idx)&&(full?cols:expandResult(job,idx,idx)).every(([d,k],c)=>d===job.cols[c][0]&&k===job.cols[c][1]);
+ return {idx,cols,full,same,size:String(h.size),events:h.events,entered:job.cols[idx-1]||null};
+}
+
+</script>
+<script id="workerCode" type="text/plain">
+let job=null;
+self.onmessage=({data:m})=>{
+ try{
+  if(m.action==='run'){
+   job=null;const s=readMatrix(m.text,m.mode);
+   job=normalize(s,done=>self.postMessage({type:'progress',done,total:s.length}));
+   const total=s.length;
+   self.postMessage({type:'ready',total,final:summary(job,total)});
+  }else if(m.action==='inspect')self.postMessage({type:'detail',item:summary(job,m.idx)});
+  else if(m.action==='save'){
+   const idx=job.cols.length,isJson=m.mode==='json';
+   if(!isJson&&job.history[idx].size>1000000n)throw Error('展开结果超过 100 万列，请改用无损的压缩 JSON。');
+   const data=isJson?JSON.stringify(compact(job,idx)):serialize(expandResult(job,idx),m.mode);
+   self.postMessage({type:'file',data,isJson});
+  }
+ }catch(e){self.postMessage({type:'failure',message:e.message||String(e)})}
+};
+
+</script>
+<script id="ui">
+(()=>{
+"use strict";
+const $=s=>document.getElementById(s);
+const samples=["(0,0)(1,0)(2,1)(2,0)","(0,0)(1,0)(2,1)","(0,0)(1,1)(2,0)(3,1)(4,1)(2,1)","(0,0)(1,0)(2,1)(0,0)(0,0)(1,1)(0,0)(1,0)","(0,0)(1,1)(2,2)(3,3)","(0)(1)(1)(2)","(0,0)(1,0)(2,2)","∅"];
+let inMode="pairs",outMode="pairs",runner=null,final=null,total=0,shown=null;
+function setStatus(msg="",error=false){$("status").textContent=msg;$("status").className=error?"error":"";$("status").style.marginTop=msg?"12px":"0"}
+function busy(b){$("cancel").hidden=!b;$("run").disabled=b}
+function reset(){
+ if(runner)runner.terminate();runner=null;final=null;shown=null;
+ $("results").hidden=$("trace").hidden=true;$("copyNote").textContent="";busy(false);setStatus();
+}
+function buttons(a,b,mode){
+ $(a).setAttribute("aria-pressed",String(mode==="pairs"));$(b).setAttribute("aria-pressed",String(mode==="rows"));
+}
+function formatIn(m){
+ if(inMode===m)return;
+ let t=$("src").value;
+ if(t.trim()){
+  try{t=serialize(readMatrix(t,inMode),m)}
+  catch{reset();setStatus("已切换输入格式，原文本已保留。请按提示修改后再运行。")}
+ }
+ $("src").value=t;inMode=m;buttons("pairs","rows",m);
+ $("inputHint").textContent=m==="rows"?"首行输入深度，次行输入标号。数字用空格或逗号分隔。空矩阵写 ∅。":"每列写成 (深度,标号)，(深度) 表示标号为 0。空矩阵写 ∅。";
+}
+function paint(){
+ if(!final)return;
+ $("out").textContent=serialize(final.cols,outMode)+(final.full?"":"\n…");
+ $("flag").textContent=final.same?"输入已标准":"已标准化";
+ $("stats").textContent="输入 "+total.toLocaleString()+" 列　→　输出 "+BigInt(final.size).toLocaleString()+" 列";
+ $("large").hidden=final.full;$("large").textContent="当前只显示前 200 列。"+(BigInt(final.size)>1000000n?"请下载完整压缩 JSON。":"请下载 TXT 或压缩 JSON 获取完整结果。");
+ $("copy").disabled=!final.full;$("save").disabled=BigInt(final.size)>1000000n;
+ $("results").hidden=false;$("copyNote").textContent="";
+}
+function paintStep(v){
+ shown=v;
+ $("position").textContent=v.idx+" / "+total;
+ $("back").disabled=v.idx===0;$("next").disabled=v.idx===total;
+ $("read").textContent=v.idx?"读入第 "+v.idx+" 列 ("+v.entered.join(",")+")":'尚未读入任何列';
+ $("prefix").textContent=serialize(v.cols,outMode)+(v.full?"":"\n…（只显示前 200 列）");
+ $("why").textContent=v.events.length?v.events.map(([a,b,i])=>"深度 "+a+" 与 "+b+" 的节点标号均为 "+i+"，外层取内层较大的子森林。").join("\n"):v.idx===0?"初始森林为空。":v.entered[0]===0?"在顶层加入一棵新树，按规则合并根块。":"本步按子树次序合并，无需采用同标号后代的子森林。";
+}
+function seek(n){
+ const i=Math.max(0,Math.min(total,n));$("slider").value=i;
+ if(i===total)paintStep(final);else runner.postMessage({action:'inspect',idx:i});
+}
+function receive({data:m}){
+ if(m.type==="progress"){setStatus("正在计算，已读 "+m.done+" / "+m.total+" 列");return}
+ if(m.type==="failure"){busy(false);setStatus(m.message,true);return}
+ if(m.type==="ready"){
+  busy(false);setStatus();total=m.total;final=m.final;paint();
+  $("slider").max=total;$("slider").value=total;$("trace").hidden=total===0;paintStep(final);
+ }else if(m.type==="detail"){if(Number($("slider").value)===m.item.idx)paintStep(m.item)}
+ else if(m.type==="file"){
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([m.data],{type:m.isJson?"application/json":"text/plain;charset=utf-8"}));
+  a.href=url;a.download="两行BMS标准式"+(m.isJson?".json":".txt");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+}
+function run(){
+ reset();busy(true);setStatus("正在计算…");
+ const msg={action:"run",mode:inMode,text:$("src").value};
+ let fallback=false;
+ function local(){
+  fallback=true;
+  if(runner)runner.terminate();
+  let job,stopped=false;
+  runner={terminate(){stopped=true},postMessage(m){
+   if(stopped)return;
+   try{
+    if(m.action==="run"){
+     const cols=readMatrix(m.text,m.mode);job=normalize(cols);receive({data:{type:"ready",total:cols.length,final:summary(job,cols.length)}});
+    }else if(m.action==="inspect")receive({data:{type:"detail",item:summary(job,m.idx)}});
+    else{const isJson=m.mode==="json";receive({data:{type:"file",isJson,data:isJson?JSON.stringify(compact(job,total)):serialize(expandResult(job,total),m.mode)}})}
+   }catch(e){receive({data:{type:"failure",message:e.message}})}
+  }};
+  const h=runner;setTimeout(()=>h.postMessage(msg),0);
+ }
+ try{
+  const text=$("core").textContent+"\n"+$("workerCode").textContent;
+  const u=URL.createObjectURL(new Blob([text],{type:"text/javascript"}));
+  const w=runner=new Worker(u);URL.revokeObjectURL(u);
+  w.onmessage=e=>{if(runner===w)receive(e)};
+  w.onerror=e=>{if(runner!==w||fallback)return;e.preventDefault();if(!final)local();else{reset();setStatus("计算线程意外结束，请重新计算。",true)}};
+  w.postMessage(msg);
+ }catch{local()}
+}
+$("src").oninput=reset;$("src").onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();run()}};
+$("run").onclick=run;$("cancel").onclick=()=>{reset();setStatus("已停止。")};
+$("clear").onclick=()=>{reset();$("src").value="";$("src").focus()};
+$("sample").onchange=e=>{const key=e.target.value;if(key==="")return;const s=samples[Number(key)];$("src").value=inMode==="pairs"?s:key==="6"?"0 1 2\n0 0 2":serialize(readMatrix(s),"rows");e.target.value="";run()};
+$("pairs").onclick=()=>formatIn("pairs");$("rows").onclick=()=>formatIn("rows");
+function outputMode(m){outMode=m;buttons("outPairs","outRows",m);paint();if(shown)paintStep(shown)}
+$("outPairs").onclick=()=>outputMode("pairs");$("outRows").onclick=()=>outputMode("rows");
+$("slider").oninput=e=>seek(Number(e.target.value));$("back").onclick=()=>seek(Number($("slider").value)-1);$("next").onclick=()=>seek(Number($("slider").value)+1);
+$("save").onclick=()=>runner.postMessage({action:"save",mode:outMode});$("dag").onclick=()=>runner.postMessage({action:"save",mode:"json"});
+$("copy").onclick=async()=>{
+ const t=$("out").textContent;let success=false;
+ try{await navigator.clipboard.writeText(t);success=true}
+ catch{const tmp=document.createElement("textarea");tmp.value=t;tmp.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(tmp);tmp.select();try{success=document.execCommand("copy")}catch{}tmp.remove()}
+ $("copyNote").textContent=success?"已复制":"请选中结果并手动复制。";
+};
+run();
+
+})();
+
+</script>
+</body></html>
