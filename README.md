@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-This collection contains **1,204 AI-generated research manuscripts** on googology. Each has a Chinese and an English version, for **2,408 PDFs** across four subject areas.
+This collection contains **1,209 AI-generated research manuscripts** on googology. Each has a Chinese and an English version, for **2,418 PDFs** across four subject areas.
 
 ## Browse by subject
 
@@ -10,8 +10,8 @@ This collection contains **1,204 AI-generated research manuscripts** on googolog
 | --- | ---: | --- | --- |
 | Growth rates of large-number functions | 675 | [growth-rate-en](./growth-rate-en/) | [growth-rate-zh](./growth-rate-zh/) |
 | Computational complexity | 237 | [computational-complexity-en](./computational-complexity-en/) | [computational-complexity-zh](./computational-complexity-zh/) |
-| Well-ordering of notations | 66 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
-| Other googology research | 226 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
+| Well-ordering of notations | 69 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
+| Other googology research | 228 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
 
 [Programs and formalizations](./program/) include notation tools, Lean 4 projects and Agda source. [Further reading](./others/) contains introductory texts in Chinese.
 
@@ -32,7 +32,7 @@ The computational complexity folders contain 207 pairs whose Chinese titles expl
 
 ## Bilingual index
 
-Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1204 are index entries only. Some labels use titles from the papers where filenames are abbreviated.
+Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1209 are index entries only. Some labels use titles from the papers where filenames are abbreviated.
 
 ### Growth rates of large-number functions
 
@@ -1049,7 +1049,7 @@ Expand a topic to open either language version of a paper. Numbers 0001–1111 m
 ### Well-ordering of notations
 
 <details>
-<summary>Well-ordering proofs, well-founded expansions and initial segments (39 pairs)</summary>
+<summary>Well-ordering proofs, well-founded expansions and initial segments (40 pairs)</summary>
 
 | No. | English PDF | 中文 PDF |
 | ---: | --- | --- |
@@ -1092,11 +1092,12 @@ Expand a topic to open either language version of a paper. Numbers 0001–1111 m
 | 1197 | [The Well-Orderedness of Weak-Magma ω-Y](./well-orderness-en/The%20Well-Orderedness%20of%20Weak-Magma%20ω-Y.pdf) | [弱岩浆ω-Y的良序性](./well-orderness-zh/弱岩浆ω-Y的良序性.pdf) |
 | 1199 | [The Maximal Well Ordered Initial Segment of BSM](./well-orderness-en/The_Maximal_Well_Ordered_Initial_Segment_of_BSM.pdf) | [BSM的最大良序初段及其BMS表示](./well-orderness-zh/BSM的最大良序初段及其BMS表示.pdf) |
 | 1201 | [Well-Orderedness of the Native Successful Standard Domain of Sω·2DBMS](./well-orderness-en/Well-Orderedness%20of%20the%20Native%20Successful%20Standard%20Domain%20of%20Sω·2DBMS.pdf) | [Sω乘二DBMS原生成功标准域的良序性](./well-orderness-zh/Sω乘二DBMS原生成功标准域的良序性.pdf) |
+| 1207 | [Well-Ordering of the Full Standard Domains of ε₀MN and Strong ε₀MN](./well-orderness-en/Epsilon0MN_Full_Domains.pdf) | [ε₀MN 与 strong ε₀MN 的全标准域良序性](./well-orderness-zh/两版ε₀MN全标准域的良序性.pdf) |
 
 </details>
 
 <details>
-<summary>Descending chains, nontermination and failures of totality (27 pairs)</summary>
+<summary>Descending chains, nontermination and failures of totality (29 pairs)</summary>
 
 | No. | English PDF | 中文 PDF |
 | ---: | --- | --- |
@@ -1127,13 +1128,15 @@ Expand a topic to open either language version of a paper. Numbers 0001–1111 m
 | 1141 | [An Infinite Descending Chain in BωMN](./well-orderness-en/BomegaMN_Infinite_Descending_Chain.pdf) | [BωMN的无穷降链](./well-orderness-zh/BωMN的无穷降链.pdf) |
 | 1186 | [The Non-Well-Orderedness of the X-Y Sequence](./well-orderness-en/The%20Non-Well-Orderedness%20of%20the%20X-Y%20Sequence.pdf) | [X-Y序列的非良序性](./well-orderness-zh/X-Y序列的非良序性.pdf) |
 | 1200 | [UPMS Infinite Descending Chains](./well-orderness-en/UPMS_Infinite_Descending_Chains.pdf) | [UPMS三种记号标准式的无穷降链](./well-orderness-zh/UPMS三种记号标准式的无穷降链.pdf) |
+| 1205 | [An Infinite Descending Chain in UP2DBMS v1](./well-orderness-en/UP2DBMS_v1_Descending_Chain.pdf) | [UP2DBMS v1 的无穷降链](./well-orderness-zh/UP2DBMS%20v1的无穷降链.pdf) |
+| 1206 | [An Infinite Descending Chain from the Registered Limit Using Only the Short Rule in UP2DBMS v1](./well-orderness-en/UP2DBMS_v1_Short_Rule.pdf) | [UP2DBMS-v1 从注册 Limit 出发的纯短规则无穷降链](./well-orderness-zh/UP2DBMS-v1纯短规则的无穷降链.pdf) |
 
 </details>
 
 ### Other googology research
 
 <details>
-<summary>Normal forms, translations and comparisons of notations (40 pairs)</summary>
+<summary>Normal forms, translations and comparisons of notations (41 pairs)</summary>
 
 | No. | English PDF | 中文 PDF |
 | ---: | --- | --- |
@@ -1177,11 +1180,12 @@ Expand a topic to open either language version of a paper. Numbers 0001–1111 m
 | 1150 | [IHSS and BM4 — A One-Parameter Comparison of Initial Segments](./googology-related-en/IHSS_BM4_One_Parameter_Comparison.pdf) | [IHSS与BM4的单参数初段比较](./googology-related-zh/IHSS与BM4的单参数初段比较.pdf) |
 | 1151 | [IHSS and BM4 — Order Isomorphisms of Special One-Parameter Initial Segments](./googology-related-en/IHSS_BM4_One_Parameter_Order_Isomorphisms.pdf) | [IHSS与BM4的特殊单参数初段同构](./googology-related-zh/IHSS与BM4的特殊单参数初段同构.pdf) |
 | 1152 | [Equality of Order Types for IHSS Hydra and Three-Row BMS](./googology-related-en/IHSS_Hydra_and_Three-Row_BMS.pdf) | [IHSS与三行BMS的序型等式](./googology-related-zh/IHSS与三行BMS的序型等式.pdf) |
+| 1208 | [Exact Seeds and Decidable Reachability for the Integer-Height Standard Domains of Both Versions of ε₀MN](./googology-related-en/Epsilon0MN_Integer_Seeds.pdf) | [两版 ε₀MN 纯整数标准域的精确种子与可达判定](./googology-related-zh/两版ε₀MN纯整标准域的精确识别.pdf) |
 
 </details>
 
 <details>
-<summary>Proof theory, set theory and large cardinals (70 pairs)</summary>
+<summary>Proof theory, set theory and large cardinals (71 pairs)</summary>
 
 | No. | English PDF | 中文 PDF |
 | ---: | --- | --- |
@@ -1255,6 +1259,7 @@ Expand a topic to open either language version of a paper. Numbers 0001–1111 m
 | 1202 | [Subsystems of Z₂ in BMS — Part 1](./googology-related-en/Z2%20subsystem%20in%20BMS-1.pdf) | [二阶算术子系统证明论序数的BMS表达式-1](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-1.pdf) |
 | 1203 | [Subsystems of Z₂ in BMS — Part 2](./googology-related-en/Z2%20subsystem%20in%20BMS-2.pdf) | [二阶算术子系统证明论序数的BMS表达式-2](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-2.pdf) |
 | 1204 | [Subsystems of Z₂ in BMS — Part 3](./googology-related-en/Z2%20subsystem%20in%20BMS-3.pdf) | [二阶算术子系统证明论序数的BMS表达式-3](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-3.pdf) |
+| 1209 | [The Totality of F₁ and Reflection for Rank-into-Rank Iterations on Bounded Segments](./googology-related-en/F1_Totality_and_Reflection_for_Rank-into-Rank_Iterations_on_Bounded_Segments.pdf) | [F₁ 全性与秩入秩嵌入的分段迭代反射](./googology-related-zh/F1全性与秩入秩嵌入的分段迭代反射.pdf) |
 
 </details>
 

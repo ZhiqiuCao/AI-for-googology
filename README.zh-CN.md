@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **1,204 篇** AI 生成的大数数学研究稿，每篇有中文和英文两版，共 **2,408 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **1,209 篇** AI 生成的大数数学研究稿，每篇有中文和英文两版，共 **2,418 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
@@ -10,8 +10,8 @@
 | --- | ---: | --- | --- |
 | 大数函数增长率 | 675 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 66 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
-| 大数相关研究 | 226 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
+| 记号良序性 | 69 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 大数相关研究 | 228 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
 [程序与形式化材料](./program/) 收录展开器、互译工具、Lean 4 和 Agda 文件等。[其他读物](./others/) 收录《大数入门》等中文资料。
 
@@ -32,7 +32,7 @@
 
 ## 中英文论文对照表
 
-展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1204 仅作索引编号。部分题名按正文补全，PDF 文件名保持原样。
+展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1209 仅作索引编号。部分题名按正文补全，PDF 文件名保持原样。
 
 ### 大数函数增长率
 
@@ -1049,7 +1049,7 @@
 ### 记号良序性
 
 <details>
-<summary>良序证明、良基展开与良序初段（39 对）</summary>
+<summary>良序证明、良基展开与良序初段（40 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1092,11 +1092,12 @@
 | 1197 | [弱岩浆ω-Y的良序性](./well-orderness-zh/弱岩浆ω-Y的良序性.pdf) | [The Well-Orderedness of Weak-Magma ω-Y](./well-orderness-en/The%20Well-Orderedness%20of%20Weak-Magma%20ω-Y.pdf) |
 | 1199 | [BSM的最大良序初段及其BMS表示](./well-orderness-zh/BSM的最大良序初段及其BMS表示.pdf) | [The Maximal Well Ordered Initial Segment of BSM](./well-orderness-en/The_Maximal_Well_Ordered_Initial_Segment_of_BSM.pdf) |
 | 1201 | [Sω乘二DBMS原生成功标准域的良序性](./well-orderness-zh/Sω乘二DBMS原生成功标准域的良序性.pdf) | [Well-Orderedness of the Native Successful Standard Domain of Sω·2DBMS](./well-orderness-en/Well-Orderedness%20of%20the%20Native%20Successful%20Standard%20Domain%20of%20Sω·2DBMS.pdf) |
+| 1207 | [ε₀MN 与 strong ε₀MN 的全标准域良序性](./well-orderness-zh/两版ε₀MN全标准域的良序性.pdf) | [Well-Ordering of the Full Standard Domains of ε₀MN and Strong ε₀MN](./well-orderness-en/Epsilon0MN_Full_Domains.pdf) |
 
 </details>
 
 <details>
-<summary>无穷降链、不终止与不总性反例（27 对）</summary>
+<summary>无穷降链、不终止与不总性反例（29 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1127,13 +1128,15 @@
 | 1141 | [BωMN的无穷降链](./well-orderness-zh/BωMN的无穷降链.pdf) | [An Infinite Descending Chain in BωMN](./well-orderness-en/BomegaMN_Infinite_Descending_Chain.pdf) |
 | 1186 | [X-Y序列的非良序性](./well-orderness-zh/X-Y序列的非良序性.pdf) | [The Non-Well-Orderedness of the X-Y Sequence](./well-orderness-en/The%20Non-Well-Orderedness%20of%20the%20X-Y%20Sequence.pdf) |
 | 1200 | [UPMS三种记号标准式的无穷降链](./well-orderness-zh/UPMS三种记号标准式的无穷降链.pdf) | [UPMS Infinite Descending Chains](./well-orderness-en/UPMS_Infinite_Descending_Chains.pdf) |
+| 1205 | [UP2DBMS v1 的无穷降链](./well-orderness-zh/UP2DBMS%20v1的无穷降链.pdf) | [An Infinite Descending Chain in UP2DBMS v1](./well-orderness-en/UP2DBMS_v1_Descending_Chain.pdf) |
+| 1206 | [UP2DBMS-v1 从注册 Limit 出发的纯短规则无穷降链](./well-orderness-zh/UP2DBMS-v1纯短规则的无穷降链.pdf) | [An Infinite Descending Chain from the Registered Limit Using Only the Short Rule in UP2DBMS v1](./well-orderness-en/UP2DBMS_v1_Short_Rule.pdf) |
 
 </details>
 
 ### 大数相关研究
 
 <details>
-<summary>标准式、记号互译与序型比较（40 对）</summary>
+<summary>标准式、记号互译与序型比较（41 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1177,11 +1180,12 @@
 | 1150 | [IHSS与BM4的单参数初段比较](./googology-related-zh/IHSS与BM4的单参数初段比较.pdf) | [IHSS and BM4 — A One-Parameter Comparison of Initial Segments](./googology-related-en/IHSS_BM4_One_Parameter_Comparison.pdf) |
 | 1151 | [IHSS与BM4的特殊单参数初段同构](./googology-related-zh/IHSS与BM4的特殊单参数初段同构.pdf) | [IHSS and BM4 — Order Isomorphisms of Special One-Parameter Initial Segments](./googology-related-en/IHSS_BM4_One_Parameter_Order_Isomorphisms.pdf) |
 | 1152 | [IHSS与三行BMS的序型等式](./googology-related-zh/IHSS与三行BMS的序型等式.pdf) | [Equality of Order Types for IHSS Hydra and Three-Row BMS](./googology-related-en/IHSS_Hydra_and_Three-Row_BMS.pdf) |
+| 1208 | [两版 ε₀MN 纯整数标准域的精确种子与可达判定](./googology-related-zh/两版ε₀MN纯整标准域的精确识别.pdf) | [Exact Seeds and Decidable Reachability for the Integer-Height Standard Domains of Both Versions of ε₀MN](./googology-related-en/Epsilon0MN_Integer_Seeds.pdf) |
 
 </details>
 
 <details>
-<summary>证明论、集合论与大基数（70 对）</summary>
+<summary>证明论、集合论与大基数（71 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1255,6 +1259,7 @@
 | 1202 | [二阶算术子系统证明论序数的BMS表达式-1](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-1.pdf) | [Subsystems of Z₂ in BMS — Part 1](./googology-related-en/Z2%20subsystem%20in%20BMS-1.pdf) |
 | 1203 | [二阶算术子系统证明论序数的BMS表达式-2](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-2.pdf) | [Subsystems of Z₂ in BMS — Part 2](./googology-related-en/Z2%20subsystem%20in%20BMS-2.pdf) |
 | 1204 | [二阶算术子系统证明论序数的BMS表达式-3](./googology-related-zh/二阶算术子系统证明论序数的BMS表达式-3.pdf) | [Subsystems of Z₂ in BMS — Part 3](./googology-related-en/Z2%20subsystem%20in%20BMS-3.pdf) |
+| 1209 | [F₁ 全性与秩入秩嵌入的分段迭代反射](./googology-related-zh/F1全性与秩入秩嵌入的分段迭代反射.pdf) | [The Totality of F₁ and Reflection for Rank-into-Rank Iterations on Bounded Segments](./googology-related-en/F1_Totality_and_Reflection_for_Rank-into-Rank_Iterations_on_Bounded_Segments.pdf) |
 
 </details>
 
