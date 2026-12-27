@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **1,800 篇** AI 生成的大数数学研究稿，每篇有中文和英文两版，共 **3,600 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **2,228 篇** AI 生成的大数数学研究稿，每篇有中文和英文两版，共 **4,456 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
@@ -10,10 +10,10 @@
 | --- | ---: | --- | --- |
 | 大数函数增长率 | 675 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 660 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 记号良序性 | 1,088 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
 | 大数相关研究 | 228 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
-[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文，可直接查找两种语言的 PDF。
+[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 9 个批次列出另 428 对论文的中英文目录。
 
 [程序与形式化材料](./program/) 收录展开器、互译工具、Lean 4 和 Agda 文件等。[其他读物](./others/) 收录《大数入门》等中文资料。
 
@@ -34,7 +34,7 @@
 
 ## 中英文论文对照表
 
-展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。部分题名按正文补全，PDF 文件名保持原样。
+展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。1801–2228 按批次和批内序号排列。部分题名按正文补全，PDF 文件名保持原样。
 
 ### 大数函数增长率
 
@@ -1804,6 +1804,22 @@
 1800|0597|[STAN历史线性规则的单项缺支及正数组完成](well-orderness-zh/0597-S-STAN-old214456-STAN历史线性规则的单项缺支及正数组完成.pdf)|[EN](<well-orderness-en/0597-S-STAN-old214456-STAN Historical Linear Rules- Singleton Gap and Positive-Array Completion.pdf>)
 
 </details>
+
+#### 递归序数记号新研究
+
+本组共 428 对论文。先选批次，再用文件名前两位和论文 ID 匹配中英文版。例如，第 003 批的第 29 篇对应索引号 1929，两个文件名都以 `29-M043-Rathjen-code-` 开头。此篇中英文均采用修订版。
+
+| 批次 | 索引号 | 对数 | 中文目录 | 英文目录 | 每批一篇选读 |
+| --- | --- | ---: | --- | --- | --- |
+| 001 | 1801–1850 | 50 | [batch-001](./well-orderness-zh/batch-001/) | [batch-001](./well-orderness-en/batch-001/) | [Z.Marcus括号至序数记号的完整ε₀正规补全](<./well-orderness-zh/batch-001/03-JA-G0323-Z.Marcus括号至序数记号的完整ε₀正规补全.pdf>) |
+| 002 | 1851–1900 | 50 | [batch-002](./well-orderness-zh/batch-002/) | [batch-002](./well-orderness-en/batch-002/) | [有限深度弱Goodstein序列的全终止与规范码序型](<./well-orderness-zh/batch-002/21-EN-B0265-depth-goodstein-有限深度弱Goodstein序列的全终止与规范码序型.pdf>) |
+| 003 | 1901–1950 | 50 | [batch-003](./well-orderness-zh/batch-003/) | [batch-003](./well-orderness-en/batch-003/) | [早期Rathjen式ψ代码的序号冲突与全递归修补](<./well-orderness-zh/batch-003/29-M043-Rathjen-code-早期Rathjen式ψ代码的序号冲突与全递归修补.pdf>) |
+| 004 | 1951–2000 | 50 | [batch-004](./well-orderness-zh/batch-004/) | [batch-004](./well-orderness-en/batch-004/) | [Azerty Worm Sequence 的带标树秩及全标准良序性](<./well-orderness-zh/batch-004/11-D27B-GH-G0882-Azerty Worm Sequence 的带标树秩及全标准良序性.pdf>) |
+| 005 | 2001–2050 | 50 | [batch-005](./well-orderness-zh/batch-005/) | [batch-005](./well-orderness-en/batch-005/) | [Dockins的有限Ackermann序数有限项正规良序](<./well-orderness-zh/batch-005/01-GH-G0515-Dockins的有限Ackermann序数有限项正规良序.pdf>) |
+| 006 | 2051–2100 | 50 | [batch-006](./well-orderness-zh/batch-006/) | [batch-006](./well-orderness-en/batch-006/) | [固定 Phyrion BDHM 的自指内父循环和零参自返](<./well-orderness-zh/batch-006/11-D27B-GH-G0350-固定 Phyrion BDHM 的自指内父循环和零参自返.pdf>) |
+| 007 | 2101–2150 | 50 | [batch-007](./well-orderness-zh/batch-007/) | [batch-007](./well-orderness-en/batch-007/) | [みずどら 原双参数变换数列的全真实展开良基性](<./well-orderness-zh/batch-007/20-JA-G0027-mmn-sequence-wf-みずどら 原双参数变换数列的全真实展开良基性.pdf>) |
+| 008 | 2151–2200 | 50 | [batch-008](./well-orderness-zh/batch-008/) | [batch-008](./well-orderness-en/batch-008/) | [原Planarian Hydra的零头缺支及全路径游戏良基完成](<./well-orderness-zh/batch-008/15-EN-D0083-planarian-hydra-completion-原Planarian Hydra的零头缺支及全路径游戏良基完成.pdf>) |
+| 009 | 2201–2228 | 28 | [batch-009](./well-orderness-zh/batch-009/) | [batch-009](./well-orderness-en/batch-009/) | [序数版虫游戏的全良基性与一个完整递归标准域](<./well-orderness-zh/batch-009/25-JA-G0227-OrdWorm-epsilon0-instance-序数版虫游戏的全良基性与一个完整递归标准域.pdf>) |
 
 ### 大数相关研究
 

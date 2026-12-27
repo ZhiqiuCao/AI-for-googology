@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-This collection contains **1,800 AI-generated research manuscripts** on googology. Each has a Chinese and an English version, for **3,600 PDFs** across four subject areas.
+This collection contains **2,228 AI-generated research manuscripts** on googology. Each has a Chinese and an English version, for **4,456 PDFs** across four subject areas.
 
 ## Browse by subject
 
@@ -10,10 +10,10 @@ This collection contains **1,800 AI-generated research manuscripts** on googolog
 | --- | ---: | --- | --- |
 | Growth rates of large-number functions | 675 | [growth-rate-en](./growth-rate-en/) | [growth-rate-zh](./growth-rate-zh/) |
 | Computational complexity | 237 | [computational-complexity-en](./computational-complexity-en/) | [computational-complexity-zh](./computational-complexity-zh/) |
-| Well-ordering of notations | 660 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
+| Well-ordering of notations | 1,088 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
 | Other googology research | 228 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
 
-Find the 597 pairs in [Research on recursive ordinal notations](#research-on-recursive-ordinal-notations) by their original catalog numbers.
+Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations) or [428 further pairs in nine batches](#further-research-on-recursive-ordinal-notations).
 
 [Programs and formalizations](./program/) include notation tools, Lean 4 projects and Agda source. [Further reading](./others/) contains introductory texts in Chinese.
 
@@ -34,7 +34,7 @@ The computational complexity folders contain 207 pairs whose Chinese titles expl
 
 ## Bilingual index
 
-Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1800 are index entries only. Some labels use titles from the papers where filenames are abbreviated.
+Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1800 are index entries only. Numbers 1801–2228 follow batch order and then the sequence within each batch. Some labels use titles from the papers where filenames are abbreviated.
 
 ### Growth rates of large-number functions
 
@@ -1804,6 +1804,22 @@ Index | Source | English paper | 中文
 1800|0597|[STAN Historical Linear Rules: Singleton Gap and Positive-Array Completion](<well-orderness-en/0597-S-STAN-old214456-STAN Historical Linear Rules- Singleton Gap and Positive-Array Completion.pdf>)|[中文](well-orderness-zh/0597-S-STAN-old214456-STAN历史线性规则的单项缺支及正数组完成.pdf)
 
 </details>
+
+#### Further research on recursive ordinal notations
+
+These 428 pairs are grouped by batch. Match translations by the two-digit number and paper ID at the start of each filename. For example, paper 29 in batch 003 has index number 1929. Both filenames start with `29-M043-Rathjen-code-` and both PDFs are the revised versions.
+
+| Batch | Index numbers | Pairs | English folder | Chinese folder | One paper from each batch |
+| --- | --- | ---: | --- | --- | --- |
+| 001 | 1801–1850 | 50 | [batch-001](./well-orderness-en/batch-001/) | [batch-001](./well-orderness-zh/batch-001/) | [A complete epsilon-zero normal-form completion of Z. Marcus’s bracket ordinal notation](<./well-orderness-en/batch-001/03-JA-G0323-A complete epsilon-zero normal-form completion of Z. Marcus’s bracket ordinal notation.pdf>) |
+| 002 | 1851–1900 | 50 | [batch-002](./well-orderness-en/batch-002/) | [batch-002](./well-orderness-zh/batch-002/) | [Termination and exact normal-code ranges of finite-depth weak Goodstein sequences](<./well-orderness-en/batch-002/21-EN-B0265-depth-goodstein-Termination and exact normal-code ranges of finite-depth weak Goodstein sequences.pdf>) |
+| 003 | 1901–1950 | 50 | [batch-003](./well-orderness-en/batch-003/) | [batch-003](./well-orderness-zh/batch-003/) | [Index conflict and a total recursive repair of the early Rathjen-style psi code](<./well-orderness-en/batch-003/29-M043-Rathjen-code-Index conflict and a total recursive repair of the early Rathjen-style psi code.pdf>) |
+| 004 | 1951–2000 | 50 | [batch-004](./well-orderness-en/batch-004/) | [batch-004](./well-orderness-zh/batch-004/) | [A colored-tree ordinal rank and the full standard-domain well-order of Azerty Worm Sequence](<./well-orderness-en/batch-004/11-D27B-GH-G0882-A colored-tree ordinal rank and the full standard-domain well-order of Azerty Worm Sequence.pdf>) |
+| 005 | 2001–2050 | 50 | [batch-005](./well-orderness-en/batch-005/) | [batch-005](./well-orderness-zh/batch-005/) | [Dockins’s Normal Codes for the Finite Ackermann Ordinal](<./well-orderness-en/batch-005/01-GH-G0515-Dockins’s Normal Codes for the Finite Ackermann Ordinal.pdf>) |
+| 006 | 2051–2100 | 50 | [batch-006](./well-orderness-en/batch-006/) | [batch-006](./well-orderness-zh/batch-006/) | [A self-referential inner-parent loop and zero-parameter self-return in fixed Phyrion BDHM](<./well-orderness-en/batch-006/11-D27B-GH-G0350-A self-referential inner-parent loop and zero-parameter self-return in fixed Phyrion BDHM.pdf>) |
+| 007 | 2101–2150 | 50 | [batch-007](./well-orderness-en/batch-007/) | [batch-007](./well-orderness-zh/batch-007/) | [Well-foundedness of all original two-parameter transformation sequence expansions](<./well-orderness-en/batch-007/20-JA-G0027-mmn-sequence-wf-Well-foundedness of all original two-parameter transformation sequence expansions.pdf>) |
+| 008 | 2151–2200 | 50 | [batch-008](./well-orderness-en/batch-008/) | [batch-008](./well-orderness-zh/batch-008/) | [The zero-head gap and a well-founded full path-game completion of Planarian Hydra](<./well-orderness-en/batch-008/15-EN-D0083-planarian-hydra-completion-The zero-head gap and a well-founded full path-game completion of Planarian Hydra.pdf>) |
+| 009 | 2201–2228 | 28 | [batch-009](./well-orderness-en/batch-009/) | [batch-009](./well-orderness-zh/batch-009/) | [Well-founded ordinal worms and a complete recursive standard domain](<./well-orderness-en/batch-009/25-JA-G0227-OrdWorm-epsilon0-instance-Well-founded ordinal worms and a complete recursive standard domain.pdf>) |
 
 ### Other googology research
 
