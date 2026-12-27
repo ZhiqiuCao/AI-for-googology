@@ -2,16 +2,16 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **2,228 篇** AI 生成的大数数学研究稿，每篇有中文和英文两版，共 **4,456 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **2,237 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **4,475 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
 | 主题 | 论文对数 | 中文目录 | 英文目录 |
 | --- | ---: | --- | --- |
-| 大数函数增长率 | 675 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
+| 大数函数增长率 | 679 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 1,088 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
-| 大数相关研究 | 228 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
+| 记号良序性 | 1,089 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 大数相关研究 | 232 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
 [递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 9 个批次列出另 428 对论文的中英文目录。
 
@@ -34,12 +34,12 @@
 
 ## 中英文论文对照表
 
-展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。1801–2228 按批次和批内序号排列。部分题名按正文补全，PDF 文件名保持原样。
+展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。1801–2228 按批次和批内序号排列。2229–2237 按主题列在各节中。部分题名按正文补全，PDF 文件名保持原样。
 
 ### 大数函数增长率
 
 <details>
-<summary>增长层级与比较方法（23 对）</summary>
+<summary>增长层级与比较方法（27 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -66,6 +66,10 @@
 | 1041 | [递归序数上的任意慢增长层次](growth-rate-zh/递归序数上的任意慢增长层次.pdf) | [Arbitrarily Slow Growth Hierarchies on the Recursive Ordinals](<growth-rate-en/1041 Arbitrarily Slow Growth Hierarchies on the Recursive Ordinals.pdf>) |
 | 1042 | [递归序数增长层次的两种任意加速](growth-rate-zh/递归序数增长层次的两种任意加速.pdf) | [Two Ways to Arbitrarily Accelerate Recursive Ordinal Growth Hierarchies](<growth-rate-en/1042 Two Ways to Arbitrarily Accelerate Recursive Ordinal Growth Hierarchies.pdf>) |
 | 1097 | [高于EBO增长率的数学问题](growth-rate-zh/高于EBO增长率的数学问题.pdf) | [Mathematical Problems with Growth Rates Beyond EBO](<growth-rate-en/1097 Mathematical Problems with Growth Rates Beyond EBO.pdf>) |
+| 2229 | [高阶 Laver 表纱线函数的精确 Hardy 下标与分段迭代](growth-rate-zh/高阶Laver表纱线函数的精确Hardy下标与分段迭代.pdf) | [Exact Hardy Indices and Segment Iteration for Higher-Order Laver Table Yarn Functions](growth-rate-en/01_Exact_Hardy_Indices_and_Segment_Iteration.pdf) |
+| 2232 | [Laver 表纱线函数 Fₘ(n) 的增长率与渐近界](growth-rate-zh/Laver表纱线函数F_m的快速增长层次与渐近界.pdf) | [Growth Rates of the Laver Table Yarn Functions Fₘ(n) and Asymptotic Bounds](growth-rate-en/05_Laver_Table_Yarn_Functions_Fm_and_Asymptotic_Bounds.pdf) |
+| 2233 | [Laver 表首行周期阈值 q(n) 的快速增长层次上下界](growth-rate-zh/Laver表首行周期阈值的快速增长层次上下界.pdf) | [Fast-Growing Hierarchy Bounds for the First-Row Period Threshold q(n) of Laver Tables](growth-rate-en/06_First_Row_Period_Thresholds_in_Laver_Tables.pdf) |
+| 2235 | [高阶 Laver 纱线函数与独立快速增长层次的比较](growth-rate-zh/LTY-Fn函数的增长率.pdf) | [Comparing Higher-Order Laver Yarn Functions with Independently Defined Fast-Growing Hierarchies](growth-rate-en/08_Higher_Order_Yarn_Functions_and_Fast_Growing_Hierarchies.pdf) |
 
 </details>
 
@@ -1051,7 +1055,7 @@
 ### 记号良序性
 
 <details>
-<summary>良序证明、良基展开与良序初段（40 对）</summary>
+<summary>良序证明、良基展开与良序初段（41 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1095,6 +1099,7 @@
 | 1199 | [BSM的最大良序初段及其BMS表示](well-orderness-zh/BSM的最大良序初段及其BMS表示.pdf) | [The Maximal Well Ordered Initial Segment of BSM](well-orderness-en/The_Maximal_Well_Ordered_Initial_Segment_of_BSM.pdf) |
 | 1201 | [Sω乘二DBMS原生成功标准域的良序性](well-orderness-zh/Sω乘二DBMS原生成功标准域的良序性.pdf) | [Well-Orderedness of the Native Successful Standard Domain of Sω·2DBMS](<well-orderness-en/Well-Orderedness of the Native Successful Standard Domain of Sω·2DBMS.pdf>) |
 | 1207 | [ε₀MN 与 strong ε₀MN 的全标准域良序性](well-orderness-zh/两版ε₀MN全标准域的良序性.pdf) | [Well-Ordering of the Full Standard Domains of ε₀MN and Strong ε₀MN](well-orderness-en/Epsilon0MN_Full_Domains.pdf) |
+| 2231 | [BT2SS 的精确序型与三行 Bashicu 矩阵](well-orderness-zh/BT2SS的精确序型与三行Bashicu矩阵.pdf) | [The Exact Order Type of BT2SS and Three-Row Bashicu Matrices](well-orderness-en/03_BT2SS_and_Three_Row_Bashicu_Matrices.pdf) |
 
 </details>
 
@@ -1873,7 +1878,7 @@
 </details>
 
 <details>
-<summary>证明论、集合论与大基数（71 对）</summary>
+<summary>证明论、集合论与大基数（75 对）</summary>
 
 | 编号 | 中文 PDF | English PDF |
 | ---: | --- | --- |
@@ -1947,7 +1952,11 @@
 | 1202 | [二阶算术子系统证明论序数的BMS表达式-1](googology-related-zh/二阶算术子系统证明论序数的BMS表达式-1.pdf) | [Subsystems of Z₂ in BMS — Part 1](<googology-related-en/Z2 subsystem in BMS-1.pdf>) |
 | 1203 | [二阶算术子系统证明论序数的BMS表达式-2](googology-related-zh/二阶算术子系统证明论序数的BMS表达式-2.pdf) | [Subsystems of Z₂ in BMS — Part 2](<googology-related-en/Z2 subsystem in BMS-2.pdf>) |
 | 1204 | [二阶算术子系统证明论序数的BMS表达式-3](googology-related-zh/二阶算术子系统证明论序数的BMS表达式-3.pdf) | [Subsystems of Z₂ in BMS — Part 3](<googology-related-en/Z2 subsystem in BMS-3.pdf>) |
-| 1209 | [F₁ 全性与秩入秩嵌入的分段迭代反射](googology-related-zh/F1全性与秩入秩嵌入的分段迭代反射.pdf) | [The Totality of F₁ and Reflection for Rank-into-Rank Iterations on Bounded Segments](googology-related-en/F1_Totality_and_Reflection_for_Rank-into-Rank_Iterations_on_Bounded_Segments.pdf) |
+| 1209 | [F₁ 全性与秩入秩嵌入的分段迭代反射](googology-related-zh/F1全性与秩入秩嵌入的分段迭代反射.pdf) | [The Totality of F₁ and Reflection for Rank-into-Rank Iterations on Bounded Segments](googology-related-en/F1_Totality_and_Reflection_for_Rank-into-Rank_Iterations_on_Bounded_Segments.pdf) · [另译本，16 页](googology-related-en/04_F1_Totality_and_Rank_into_Rank_Segment_Iteration.pdf) |
+| 2230 | [高阶 Laver 表纱线序型与迹链理论的证明论序数](googology-related-zh/高阶Laver表纱线序型与迹链理论的证明论序数.pdf) | [Order Types of Higher-Order Laver Table Yarns and Proof-Theoretic Ordinals of Trace Chain Theories](googology-related-en/02_Yarn_Order_Types_and_Trace_Chain_Ordinals.pdf) |
+| 2234 | [F₁ 全性推出分段迭代反射的证明核验](googology-related-zh/LTY-F1函数完全性的证明论强度.pdf) | [Verifying the Proof That Totality of F₁ Implies Reflection for Segment Iteration](googology-related-en/07_F1_Totality_and_Segment_Iteration_Reflection.pdf) |
+| 2236 | [高阶 Laver 表纱线函数全性与统一算术反射的等价证明](googology-related-zh/LTY-Fn函数完全性的证明论强度.pdf) | [Equivalence Between Totality of Higher-Order Laver Table Yarn Functions and Uniform Arithmetical Reflection](googology-related-en/09_Yarn_Function_Totality_and_Uniform_Arithmetical_Reflection.pdf) |
+| 2237 | [T_seg 和 T_m 的证明论强度](googology-related-zh/T_seg和T_m的证明论强度.pdf) | [The Proof-Theoretic Strength of T_seg and T_m](googology-related-en/10_Proof_Theoretic_Strength_of_Tseg_and_Tm.pdf) |
 
 </details>
 
