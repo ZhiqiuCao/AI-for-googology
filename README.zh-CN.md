@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **2,545 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **5,091 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **2,683 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **5,367 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
@@ -10,10 +10,10 @@
 | --- | ---: | --- | --- |
 | 大数函数增长率 | 679 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 1,397 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 记号良序性 | 1,535 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
 | 大数相关研究 | 232 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
-[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 13 个批次列出另 651 对论文的中英文目录。[历史序数记号研究](#历史序数记号研究)收录 85 对论文。
+[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 13 个批次列出另 651 对论文的中英文目录。[历史序数记号研究](#历史序数记号研究)收录 85 对论文。[跨语言与社区记号研究](#跨语言与社区记号研究)收录三组共 138 对论文。
 
 [程序与形式化材料](./program/) 收录展开器、互译工具、Lean 4 和 Agda 文件等。[其他读物](./others/) 收录《大数入门》等中文资料。
 
@@ -1841,6 +1841,18 @@
 以下编号在原清单中没有单独成篇的论文，故保留空号。
 
 012、020、024、025、026、051、053、055、056、058、059、068、082、091、099。
+
+#### 跨语言与社区记号研究
+
+这三组共 138 对论文。每组按原清单编号递增排列，保留空号。查找译文时，在同组的中英文目录中匹配文件名开头的编号。
+
+| 来源 | 索引号 | 对数 | 中文目录 | 英文目录 |
+| --- | --- | ---: | --- | --- |
+| 中英日序数记号统一研究，第 001 批 | 2546–2595 | 50 | [unified-001](./well-orderness-zh/unified-001/) | [unified-001](./well-orderness-en/unified-001/) |
+| 历史序数记号第二轮，原编号 101–150 | 2596–2633 | 38 | [historical-101-150](./well-orderness-zh/historical-101-150/) | [historical-101-150](./well-orderness-en/historical-101-150/) |
+| 中文社区记号研究，前两批筛选版 | 2634–2683 | 50 | [chinese-community-001-002](./well-orderness-zh/chinese-community-001-002/) | [chinese-community-001-002](./well-orderness-en/chinese-community-001-002/) |
+
+统一研究沿用 U 编号。历史记号第二轮收录 50 项中的 38 篇。中文社区组保留第一批 18 篇和第二批 32 篇，原编号补足三位。
 
 ### 大数相关研究
 
