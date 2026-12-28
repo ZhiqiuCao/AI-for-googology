@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-This collection contains **2,460 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **4,921 PDFs** across four subject areas.
+This collection contains **2,545 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **5,091 PDFs** across four subject areas.
 
 ## Browse by subject
 
@@ -10,10 +10,10 @@ This collection contains **2,460 AI-generated research manuscripts** on googolog
 | --- | ---: | --- | --- |
 | Growth rates of large-number functions | 679 | [growth-rate-en](./growth-rate-en/) | [growth-rate-zh](./growth-rate-zh/) |
 | Computational complexity | 237 | [computational-complexity-en](./computational-complexity-en/) | [computational-complexity-zh](./computational-complexity-zh/) |
-| Well-ordering of notations | 1,312 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
+| Well-ordering of notations | 1,397 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
 | Other googology research | 232 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
 
-Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations) or [651 further pairs in 13 batches](#further-research-on-recursive-ordinal-notations).
+Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations), [651 further pairs in 13 batches](#further-research-on-recursive-ordinal-notations) or [85 papers on historical ordinal notations](#historical-ordinal-notations).
 
 [Programs and formalizations](./program/) include notation tools, Lean 4 projects and Agda source. [Further reading](./others/) contains introductory texts in Chinese.
 
@@ -1831,6 +1831,16 @@ Batches 010–013 contain 186 main papers and 37 supplements, each in both langu
 | 011 | 2288–2350 | 63 | [batch-011](./well-orderness-en/batch-011/) | [batch-011](./well-orderness-zh/batch-011/) | [A genuine two-row infinite descending chain in fixed Parented Bashicu Matrix](<./well-orderness-en/batch-011/18-A genuine two-row infinite descending chain in fixed Parented Bashicu Matrix.pdf>) |
 | 012 | 2351–2418 | 68 | [batch-012](./well-orderness-en/batch-012/) | [batch-012](./well-orderness-zh/batch-012/) | [The exact well-order of Dockins's transfinite Ackermann-tower notation and a complete effective fundamental-sequence interface](<./well-orderness-en/batch-012/09-The exact well-order of Dockins's transfinite Ackermann-tower notation and a complete effective fundamental-sequence interface.pdf>) |
 | 013 | 2419–2460 | 42 | [batch-013](./well-orderness-en/batch-013/) | [batch-013](./well-orderness-zh/batch-013/) | [The exact epsilon-zero cone of OPrS's original compressed seed](<./well-orderness-en/batch-013/S06-The exact epsilon-zero cone of OPrS's original compressed seed.pdf>) |
+
+#### Historical ordinal notations
+
+[English PDFs](./well-orderness-en/historical-100/) · [中文 PDF](./well-orderness-zh/historical-100/)
+
+The original checklist covers 100 notations. The 85 entries with papers appear in checklist order under index numbers 2461–2545. Use the three-digit checklist number at the start of each filename to match translations.
+
+The following checklist entries have no separate paper, so their numbers remain unused.
+
+012, 020, 024, 025, 026, 051, 053, 055, 056, 058, 059, 068, 082, 091, 099.
 
 ### Other googology research
 

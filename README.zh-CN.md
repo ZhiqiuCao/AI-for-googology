@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **2,460 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **4,921 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **2,545 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **5,091 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
@@ -10,10 +10,10 @@
 | --- | ---: | --- | --- |
 | 大数函数增长率 | 679 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 1,312 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 记号良序性 | 1,397 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
 | 大数相关研究 | 232 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
-[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 13 个批次列出另 651 对论文的中英文目录。
+[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 13 个批次列出另 651 对论文的中英文目录。[历史序数记号研究](#历史序数记号研究)收录 85 对论文。
 
 [程序与形式化材料](./program/) 收录展开器、互译工具、Lean 4 和 Agda 文件等。[其他读物](./others/) 收录《大数入门》等中文资料。
 
@@ -1831,6 +1831,16 @@
 | 011 | 2288–2350 | 63 | [batch-011](./well-orderness-zh/batch-011/) | [batch-011](./well-orderness-en/batch-011/) | [Parented Bashicu Matrix 固定源码的真实二行无穷降链](<./well-orderness-zh/batch-011/18-Parented Bashicu Matrix 固定源码的真实二行无穷降链.pdf>) |
 | 012 | 2351–2418 | 68 | [batch-012](./well-orderness-zh/batch-012/) | [batch-012](./well-orderness-en/batch-012/) | [Dockins超限Ackermann塔记号的全正规良序与完整有效基本列](<./well-orderness-zh/batch-012/09-Dockins超限Ackermann塔记号的全正规良序与完整有效基本列.pdf>) |
 | 013 | 2419–2460 | 42 | [batch-013](./well-orderness-zh/batch-013/) | [batch-013](./well-orderness-en/batch-013/) | [OPrS 原压缩极限种子的精确 ε₀ 后锥（同源补论）](<./well-orderness-zh/batch-013/S06-OPrS 原压缩极限种子的精确 ε₀ 后锥（同源补论）.pdf>) |
+
+#### 历史序数记号研究
+
+[中文 PDF](./well-orderness-zh/historical-100/) · [English PDFs](./well-orderness-en/historical-100/)
+
+原清单列出 100 个记号，其中 85 个附有论文。索引号 2461–2545 按原清单顺序排列。中英文文件名以相同的三位清单编号开头。
+
+以下编号在原清单中没有单独成篇的论文，故保留空号。
+
+012、020、024、025、026、051、053、055、056、058、059、068、082、091、099。
 
 ### 大数相关研究
 
