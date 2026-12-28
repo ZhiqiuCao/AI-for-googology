@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-This collection contains **2,237 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **4,475 PDFs** across four subject areas.
+This collection contains **2,460 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **4,921 PDFs** across four subject areas.
 
 ## Browse by subject
 
@@ -10,10 +10,10 @@ This collection contains **2,237 AI-generated research manuscripts** on googolog
 | --- | ---: | --- | --- |
 | Growth rates of large-number functions | 679 | [growth-rate-en](./growth-rate-en/) | [growth-rate-zh](./growth-rate-zh/) |
 | Computational complexity | 237 | [computational-complexity-en](./computational-complexity-en/) | [computational-complexity-zh](./computational-complexity-zh/) |
-| Well-ordering of notations | 1,089 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
+| Well-ordering of notations | 1,312 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
 | Other googology research | 232 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
 
-Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations) or [428 further pairs in nine batches](#further-research-on-recursive-ordinal-notations).
+Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations) or [651 further pairs in 13 batches](#further-research-on-recursive-ordinal-notations).
 
 [Programs and formalizations](./program/) include notation tools, Lean 4 projects and Agda source. [Further reading](./others/) contains introductory texts in Chinese.
 
@@ -34,7 +34,7 @@ The computational complexity folders contain 207 pairs whose Chinese titles expl
 
 ## Bilingual index
 
-Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1800 are index entries only. Numbers 1801–2228 follow batch order and then the sequence within each batch. Entries 2229–2237 appear under their respective subjects. Some labels use titles from the papers where filenames are abbreviated.
+Expand a topic to open either language version of a paper. Numbers 0001–1111 match the prefixes of the English filenames. Numbers 1112–1800 are index entries only. Numbers 1801–2228 and 2238–2460 follow batch order and then the sequence within each batch. Entries 2229–2237 appear under their respective subjects. Some labels use titles from the papers where filenames are abbreviated.
 
 ### Growth rates of large-number functions
 
@@ -1812,7 +1812,9 @@ Index | Source | English paper | 中文
 
 #### Further research on recursive ordinal notations
 
-These 428 pairs are grouped by batch. Match translations by the two-digit number and paper ID at the start of each filename. For example, paper 29 in batch 003 has index number 1929. Both filenames start with `29-M043-Rathjen-code-` and both PDFs are the revised versions.
+These 651 pairs are grouped by batch. Match translations by the prefix of each filename within the same batch. For example, paper 29 in batch 003 has index number 1929. Both filenames start with `29-M043-Rathjen-code-` and both PDFs are the revised versions.
+
+Batches 010–013 contain 186 main papers and 37 supplements, each in both languages. Batches 011, 012 and 013 include 13, 18 and 6 supplements respectively. Within each batch, main papers start at `01` and supplements follow, starting at `S01`.
 
 | Batch | Index numbers | Pairs | English folder | Chinese folder | One paper from each batch |
 | --- | --- | ---: | --- | --- | --- |
@@ -1825,6 +1827,10 @@ These 428 pairs are grouped by batch. Match translations by the two-digit number
 | 007 | 2101–2150 | 50 | [batch-007](./well-orderness-en/batch-007/) | [batch-007](./well-orderness-zh/batch-007/) | [Well-foundedness of all original two-parameter transformation sequence expansions](<./well-orderness-en/batch-007/20-JA-G0027-mmn-sequence-wf-Well-foundedness of all original two-parameter transformation sequence expansions.pdf>) |
 | 008 | 2151–2200 | 50 | [batch-008](./well-orderness-en/batch-008/) | [batch-008](./well-orderness-zh/batch-008/) | [The zero-head gap and a well-founded full path-game completion of Planarian Hydra](<./well-orderness-en/batch-008/15-EN-D0083-planarian-hydra-completion-The zero-head gap and a well-founded full path-game completion of Planarian Hydra.pdf>) |
 | 009 | 2201–2228 | 28 | [batch-009](./well-orderness-en/batch-009/) | [batch-009](./well-orderness-zh/batch-009/) | [Well-founded ordinal worms and a complete recursive standard domain](<./well-orderness-en/batch-009/25-JA-G0227-OrdWorm-epsilon0-instance-Well-founded ordinal worms and a complete recursive standard domain.pdf>) |
+| 010 | 2238–2287 | 50 | [batch-010](./well-orderness-en/batch-010/) | [batch-010](./well-orderness-zh/batch-010/) | [A complete recursive definition of AlweLogic's second accessible OCF draft](<./well-orderness-en/batch-010/04-C27A-JA-G0399-AlweLogic-OCF2-A complete recursive definition of AlweLogic's second accessible OCF draft.pdf>) |
+| 011 | 2288–2350 | 63 | [batch-011](./well-orderness-en/batch-011/) | [batch-011](./well-orderness-zh/batch-011/) | [A genuine two-row infinite descending chain in fixed Parented Bashicu Matrix](<./well-orderness-en/batch-011/18-A genuine two-row infinite descending chain in fixed Parented Bashicu Matrix.pdf>) |
+| 012 | 2351–2418 | 68 | [batch-012](./well-orderness-en/batch-012/) | [batch-012](./well-orderness-zh/batch-012/) | [The exact well-order of Dockins's transfinite Ackermann-tower notation and a complete effective fundamental-sequence interface](<./well-orderness-en/batch-012/09-The exact well-order of Dockins's transfinite Ackermann-tower notation and a complete effective fundamental-sequence interface.pdf>) |
+| 013 | 2419–2460 | 42 | [batch-013](./well-orderness-en/batch-013/) | [batch-013](./well-orderness-zh/batch-013/) | [The exact epsilon-zero cone of OPrS's original compressed seed](<./well-orderness-en/batch-013/S06-The exact epsilon-zero cone of OPrS's original compressed seed.pdf>) |
 
 ### Other googology research
 

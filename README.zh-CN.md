@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.md)
 
-本仓库收录 **2,237 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **4,475 份 PDF**。论文分为四类，中英文版本按同一主题归档。
+本仓库收录 **2,460 篇** AI 生成的大数数学研究稿，每篇均有中文版和英文版，第 1209 篇另有一份英译，共 **4,921 份 PDF**。论文分为四类，中英文版本按同一主题归档。
 
 ## 按主题浏览
 
@@ -10,10 +10,10 @@
 | --- | ---: | --- | --- |
 | 大数函数增长率 | 679 | [growth-rate-zh](./growth-rate-zh/) | [growth-rate-en](./growth-rate-en/) |
 | 计算复杂度 | 237 | [computational-complexity-zh](./computational-complexity-zh/) | [computational-complexity-en](./computational-complexity-en/) |
-| 记号良序性 | 1,089 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
+| 记号良序性 | 1,312 | [well-orderness-zh](./well-orderness-zh/) | [well-orderness-en](./well-orderness-en/) |
 | 大数相关研究 | 232 | [googology-related-zh](./googology-related-zh/) | [googology-related-en](./googology-related-en/) |
 
-[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 9 个批次列出另 428 对论文的中英文目录。
+[递归序数记号研究](#递归序数记号研究)按原清单序号列出 597 对论文。[递归序数记号新研究](#递归序数记号新研究)按 13 个批次列出另 651 对论文的中英文目录。
 
 [程序与形式化材料](./program/) 收录展开器、互译工具、Lean 4 和 Agda 文件等。[其他读物](./others/) 收录《大数入门》等中文资料。
 
@@ -34,7 +34,7 @@
 
 ## 中英文论文对照表
 
-展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。1801–2228 按批次和批内序号排列。2229–2237 按主题列在各节中。部分题名按正文补全，PDF 文件名保持原样。
+展开下方主题即可打开同一篇论文的两种版本。编号 0001–1111 沿用英文文件名前缀，1112–1800 仅作索引编号。1801–2228 和 2238–2460 按批次和批内序号排列。2229–2237 按主题列在各节中。部分题名按正文补全。
 
 ### 大数函数增长率
 
@@ -1812,7 +1812,9 @@
 
 #### 递归序数记号新研究
 
-本组共 428 对论文。先选批次，再用文件名前两位和论文 ID 匹配中英文版。例如，第 003 批的第 29 篇对应索引号 1929，两个文件名都以 `29-M043-Rathjen-code-` 开头。此篇中英文均采用修订版。
+本组共 651 对论文。先选批次，再按文件名前缀匹配中英文版。例如，第 003 批的第 29 篇对应索引号 1929，两个文件名都以 `29-M043-Rathjen-code-` 开头。此篇中英文均采用修订版。
+
+第 010–013 批包含 186 对主稿和 37 对补论。第 011、012、013 批分别有 13、18、6 对补论。每批先排主稿（从 `01` 开始），再排补论（从 `S01` 开始）。
 
 | 批次 | 索引号 | 对数 | 中文目录 | 英文目录 | 每批一篇选读 |
 | --- | --- | ---: | --- | --- | --- |
@@ -1825,6 +1827,10 @@
 | 007 | 2101–2150 | 50 | [batch-007](./well-orderness-zh/batch-007/) | [batch-007](./well-orderness-en/batch-007/) | [みずどら 原双参数变换数列的全真实展开良基性](<./well-orderness-zh/batch-007/20-JA-G0027-mmn-sequence-wf-みずどら 原双参数变换数列的全真实展开良基性.pdf>) |
 | 008 | 2151–2200 | 50 | [batch-008](./well-orderness-zh/batch-008/) | [batch-008](./well-orderness-en/batch-008/) | [原Planarian Hydra的零头缺支及全路径游戏良基完成](<./well-orderness-zh/batch-008/15-EN-D0083-planarian-hydra-completion-原Planarian Hydra的零头缺支及全路径游戏良基完成.pdf>) |
 | 009 | 2201–2228 | 28 | [batch-009](./well-orderness-zh/batch-009/) | [batch-009](./well-orderness-en/batch-009/) | [序数版虫游戏的全良基性与一个完整递归标准域](<./well-orderness-zh/batch-009/25-JA-G0227-OrdWorm-epsilon0-instance-序数版虫游戏的全良基性与一个完整递归标准域.pdf>) |
+| 010 | 2238–2287 | 50 | [batch-010](./well-orderness-zh/batch-010/) | [batch-010](./well-orderness-en/batch-010/) | [AlweLogic简明OCF第二稿的完整递归定义](<./well-orderness-zh/batch-010/04-C27A-JA-G0399-AlweLogic-OCF2-AlweLogic简明OCF第二稿的完整递归定义.pdf>) |
+| 011 | 2288–2350 | 63 | [batch-011](./well-orderness-zh/batch-011/) | [batch-011](./well-orderness-en/batch-011/) | [Parented Bashicu Matrix 固定源码的真实二行无穷降链](<./well-orderness-zh/batch-011/18-Parented Bashicu Matrix 固定源码的真实二行无穷降链.pdf>) |
+| 012 | 2351–2418 | 68 | [batch-012](./well-orderness-zh/batch-012/) | [batch-012](./well-orderness-en/batch-012/) | [Dockins超限Ackermann塔记号的全正规良序与完整有效基本列](<./well-orderness-zh/batch-012/09-Dockins超限Ackermann塔记号的全正规良序与完整有效基本列.pdf>) |
+| 013 | 2419–2460 | 42 | [batch-013](./well-orderness-zh/batch-013/) | [batch-013](./well-orderness-en/batch-013/) | [OPrS 原压缩极限种子的精确 ε₀ 后锥（同源补论）](<./well-orderness-zh/batch-013/S06-OPrS 原压缩极限种子的精确 ε₀ 后锥（同源补论）.pdf>) |
 
 ### 大数相关研究
 
