@@ -2,7 +2,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-This collection contains **2,783 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **5,567 PDFs** across four subject areas.
+This collection contains **2,932 AI-generated research manuscripts** on googology. Each paper is available in Chinese and English. Paper 1209 has a second English translation, bringing the total to **5,865 PDFs** across four subject areas.
 
 ## Browse by subject
 
@@ -10,10 +10,10 @@ This collection contains **2,783 AI-generated research manuscripts** on googolog
 | --- | ---: | --- | --- |
 | Growth rates of large-number functions | 679 | [growth-rate-en](./growth-rate-en/) | [growth-rate-zh](./growth-rate-zh/) |
 | Computational complexity | 237 | [computational-complexity-en](./computational-complexity-en/) | [computational-complexity-zh](./computational-complexity-zh/) |
-| Well-ordering of notations | 1,635 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
+| Well-ordering of notations | 1,784 | [well-orderness-en](./well-orderness-en/) | [well-orderness-zh](./well-orderness-zh/) |
 | Other googology research | 232 | [googology-related-en](./googology-related-en/) | [googology-related-zh](./googology-related-zh/) |
 
-Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations), [651 further pairs in 13 batches](#further-research-on-recursive-ordinal-notations), [85 papers on historical ordinal notations](#historical-ordinal-notations), or [238 pairs in five collections](#cross-language-and-community-notation-studies).
+Browse [597 pairs by original catalog number](#research-on-recursive-ordinal-notations), [651 further pairs in 13 batches](#further-research-on-recursive-ordinal-notations), [85 papers on historical ordinal notations](#historical-ordinal-notations), or [387 pairs in six collections](#cross-language-and-community-notation-studies).
 
 [Programs and formalizations](./program/) include notation tools, Lean 4 projects and Agda source. [Further reading](./others/) contains introductory texts in Chinese.
 
@@ -1844,7 +1844,7 @@ The following checklist entries have no separate paper, so their numbers remain 
 
 #### Cross-language and community notation studies
 
-These five collections contain 238 pairs. Each folder follows the original checklist order and retains gaps in the numbering. To find a translation, match the filename prefix in the other language folder for the same collection.
+These six collections contain 387 pairs. Each folder follows the original checklist order and retains gaps in the numbering. To find a translation, match the filename prefix in the other language folder for the same collection.
 
 | Collection | Index range | Pairs | English folder | Chinese folder |
 | --- | --- | ---: | --- | --- |
@@ -1853,8 +1853,9 @@ These five collections contain 238 pairs. Each folder follows the original check
 | Selected Chinese community notations, batches 1 and 2 | 2634–2683 | 50 | [chinese-community-001-002](./well-orderness-en/chinese-community-001-002/) | [chinese-community-001-002](./well-orderness-zh/chinese-community-001-002/) |
 | Chinese, English and Japanese ordinal notations, batch 002 | 2684–2733 | 50 | [unified-002](./well-orderness-en/unified-002/) | [unified-002](./well-orderness-zh/unified-002/) |
 | Chinese, English and Japanese ordinal notations, batch 003 | 2734–2783 | 50 | [unified-003](./well-orderness-en/unified-003/) | [unified-003](./well-orderness-zh/unified-003/) |
+| Historical ordinal notations, round 3 (items 151–350) | 2784–2932 | 149 | [historical-151-350](./well-orderness-en/historical-151-350/) | [historical-151-350](./well-orderness-zh/historical-151-350/) |
 
-All three batches of the Chinese, English and Japanese notation study retain their original U identifiers. The second round of historical notations covers 38 of the 50 checklist items. The Chinese community selection includes 18 papers from the first batch and 32 from the second, with original numbers padded to three digits.
+All three batches of the Chinese, English and Japanese notation study retain their original U identifiers. The second round of historical notations covers 38 of 50 checklist items and the third covers 149 of 200. The Chinese community selection includes 18 papers from the first batch and 32 from the second, with original numbers padded to three digits.
 
 ### Other googology research
 
